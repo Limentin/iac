@@ -4959,7 +4959,7 @@
       "properties": {
         "file": {
           "type": "string",
-          "description": "The file. After it was moved away, `kill -HUP` starts a new one."
+          "description": "The file. Once it was moved away, the gateway begins a new one."
         },
         "syslog": {
           "type": "string",
