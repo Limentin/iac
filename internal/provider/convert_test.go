@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"testing"
 
+	"github.com/Limentin/iac/internal/schema"
 	"github.com/hashicorp/terraform-plugin-go/tftypes"
 )
 
@@ -60,4 +61,22 @@ func TestNumbersAreComparedByValue(t *testing.T) {
 	if isSame([]any{"a"}, []any{"a", "b"}) || isSame(map[string]any{"a": nil}, map[string]any{}) {
 		t.Error("the lengths differ")
 	}
+}
+
+func TestASecretIsNotPrinted(t *testing.T) {
+	settings, err := schema.Settings()
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, one := range settings {
+		if one.Name != "quic" {
+			continue
+		}
+		all := attributes(one.Shape.Real())
+		if !all["server_id_key"].IsSensitive() || all["server_id"].IsSensitive() {
+			t.Fatal("only the key is a secret")
+		}
+		return
+	}
+	t.Fatal("there is no quic")
 }

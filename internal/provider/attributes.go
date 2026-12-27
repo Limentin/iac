@@ -14,13 +14,21 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/types"
 )
 
+// Options that hold a secret themselves. All others name a file. Terraform doesn't print them.
+var secrets = []string{"server_id_key"}
+
 // attributes makes the options of a table known to Terraform. `fixed` can only change together with
 // a new resource.
 func attributes(table *schema.Schema, fixed ...string) map[string]resourceschema.Attribute {
 	all := make(map[string]resourceschema.Attribute, len(table.Properties))
 	for _, one := range table.Properties {
 		isRequired := slices.Contains(table.Required, one.Name)
-		all[one.Name] = attribute(one.Schema, isRequired, slices.Contains(fixed, one.Name))
+		made := attribute(one.Schema, isRequired, slices.Contains(fixed, one.Name))
+		if text, ok := made.(resourceschema.StringAttribute); ok && slices.Contains(secrets, one.Name) {
+			text.Sensitive = true
+			made = text
+		}
+		all[one.Name] = made
 	}
 	return all
 }

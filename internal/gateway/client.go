@@ -22,6 +22,8 @@ import (
 const (
 	timeout       = 60 * time.Second
 	largestAnswer = 64 << 20
+	// Every gateway answers there, whatever is in its config.
+	whoAmI = "/me"
 )
 
 // ErrMissing means that the config has no such part.
@@ -74,6 +76,8 @@ func New(options Options) (*Client, error) {
 	}
 	if path, ok := strings.CutPrefix(options.Address, "unix:"); ok {
 		client.base = "http://gateway"
+		// A proxy would be asked through the socket, for a host that doesn't exist.
+		transport.Proxy = nil
 		transport.DialContext = func(ctx context.Context, _, _ string) (net.Conn, error) {
 			return (&net.Dialer{}).DialContext(ctx, "unix", path)
 		}
@@ -158,7 +162,7 @@ func (c *Client) Program(ctx context.Context) (string, error) {
 	var me struct {
 		Program string `json:"program"`
 	}
-	err := c.ask(ctx, http.MethodGet, "/me", nil, &me, nil)
+	err := c.ask(ctx, http.MethodGet, whoAmI, nil, &me, nil)
 	return me.Program, err
 }
 
@@ -210,7 +214,7 @@ func (c *Client) ask(
 		return err
 	}
 	if response.StatusCode == http.StatusNotFound && method == http.MethodGet {
-		return ErrMissing
+		return c.missing(ctx, path)
 	}
 	if response.StatusCode != http.StatusOK {
 		return refusal(response.StatusCode, text)
@@ -224,6 +228,21 @@ func (c *Client) ask(
 		return fmt.Errorf("this isn't the config API of a gateway: %w", err)
 	}
 	return nil
+}
+
+// missing says what it means that nothing is at a path. Terraform forgets what is missing, so an
+// address that leads somewhere else must not look like a config without this part.
+func (c *Client) missing(ctx context.Context, path string) error {
+	if path != whoAmI {
+		program, err := c.Program(ctx)
+		if err != nil {
+			return err
+		}
+		if program != "" {
+			return ErrMissing
+		}
+	}
+	return errors.New("this isn't the config API of a gateway: there is nothing at " + whoAmI)
 }
 
 func refusal(status int, text []byte) error {
