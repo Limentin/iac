@@ -1,0 +1,5115 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "virtual_servers": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/VirtualServer"
+      },
+      "description": "Sites and APIs: the addresses where clients come in with HTTP, and where each path goes."
+    },
+    "streams": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/Stream"
+      },
+      "description": "TCP and UDP that isn't HTTP, such as a database, DNS or a game."
+    },
+    "forward_proxies": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/ForwardProxy"
+      },
+      "description": "The way out: programs and people inside reach the internet through these."
+    },
+    "mqtt": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/Mqtt"
+      },
+      "description": "Connected devices that speak MQTT, and their brokers."
+    },
+    "dns": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/Dns"
+      },
+      "description": "Answers questions of DNS."
+    },
+    "dns_zones": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/DnsZone"
+      },
+      "description": "Zones of DNS that this gateway answers for."
+    },
+    "sites": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/Site"
+      },
+      "description": "The places where a service runs, for names in DNS that lead to one that works."
+    },
+    "ai_providers": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/Provider"
+      },
+      "description": "Who has AI models: your own servers, or a company."
+    },
+    "ai": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/Ai"
+      },
+      "description": "Which AI models clients can ask for, who answers for them, and the budgets."
+    },
+    "mcp": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/Mcp"
+      },
+      "description": "Tools that AI models can call."
+    },
+    "pools": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/Pool"
+      },
+      "description": "The servers behind the gateway. Those of one pool stand in for each other."
+    },
+    "listeners": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/Listener"
+      },
+      "description": "Options of addresses, such as TLS. An address without any needs no entry."
+    },
+    "certificates": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/Certificate"
+      },
+      "description": "Certificates from files, or ones that the gateway gets by itself."
+    },
+    "acme": {
+      "description": "Where the gateway gets certificates by itself.",
+      "allOf": [
+        {
+          "$ref": "#/definitions/Acme"
+        }
+      ]
+    },
+    "trusted_proxies": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Networks of proxies in front of the gateway. Only they are believed when they say who the\nclient is.",
+      "default": []
+    },
+    "cookie_secret_file": {
+      "type": "string",
+      "description": "A file with the secret that protects the cookies of the gateway. Several gateways need the\nsame one."
+    },
+    "limits": {
+      "description": "Limits for the whole gateway.",
+      "allOf": [
+        {
+          "$ref": "#/definitions/Limits"
+        }
+      ]
+    },
+    "webrtc": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/WebRtc"
+      },
+      "description": "Calls between browsers and media servers."
+    },
+    "quic": {
+      "description": "Options of QUIC, which HTTP/3 runs on.",
+      "allOf": [
+        {
+          "$ref": "#/definitions/Quic"
+        }
+      ]
+    },
+    "admin": {
+      "description": "The config API, and who may use it.",
+      "allOf": [
+        {
+          "$ref": "#/definitions/Admin"
+        }
+      ]
+    },
+    "cluster": {
+      "description": "Other gateways that share the config and the work with this one.",
+      "allOf": [
+        {
+          "$ref": "#/definitions/Cluster"
+        }
+      ]
+    },
+    "policies": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/Policy"
+      },
+      "description": "Rules with a name, to use in several places."
+    },
+    "tables": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/Table"
+      },
+      "description": "Tables that answer one text with another. Rules ask them with `table.<name>`."
+    },
+    "splits": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/Split"
+      },
+      "description": "Shares visitors out, such as for trying a new design. Rules ask with `split.<name>`."
+    },
+    "counters": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/Counter"
+      },
+      "description": "Counts events, such as wrong passwords. Rules ask with `counter.<name>`."
+    },
+    "limiters": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/Limiter"
+      },
+      "description": "How much each client may ask for. The rule `limit` uses them."
+    },
+    "plugins": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/Plugin"
+      },
+      "description": "Code of your own, in a sandbox. The rule `plugin` runs it."
+    },
+    "caches": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/Cache"
+      },
+      "description": "Room for answers that are kept. The rule `cache` uses it."
+    },
+    "tokens": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/Tokens"
+      },
+      "description": "Whose tokens count. The rule `token` checks them."
+    },
+    "sign_ins": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/SignIn"
+      },
+      "description": "Identity providers where people sign in. The rule `sign_in` sends them there."
+    },
+    "api_keys": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/ApiKeys"
+      },
+      "description": "Keys for programs. The rule `api_key` checks them."
+    },
+    "credentials": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/Credentials"
+      },
+      "description": "Secrets that the gateway adds for a backend. The rule `credentials` names them."
+    },
+    "filters": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/Filter"
+      },
+      "description": "Looks for attacks in requests. The rule `filter` turns it on."
+    },
+    "bots": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/Bots"
+      },
+      "description": "Keeps out programs that nobody invited. The rule `bots` turns it on."
+    },
+    "plugin_signers": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Files with public keys. With them, every plugin needs a signature.",
+      "default": []
+    },
+    "access_logs": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/AccessLog"
+      },
+      "description": "Logs about requests, connections and calls."
+    },
+    "metrics": {
+      "description": "Numbers for Prometheus.",
+      "allOf": [
+        {
+          "$ref": "#/definitions/Metrics"
+        }
+      ]
+    },
+    "traces": {
+      "description": "Traces for OpenTelemetry.",
+      "allOf": [
+        {
+          "$ref": "#/definitions/Traces"
+        }
+      ]
+    }
+  },
+  "description": "Everything that a config file can have in it.",
+  "title": "File",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "definitions": {
+    "VirtualServer": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Its name, for logs, metrics and the API."
+        },
+        "listen": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Where it listens, such as `0.0.0.0:443`."
+        },
+        "enabled": {
+          "type": "boolean",
+          "description": "With `false`, it takes no requests.",
+          "default": true
+        },
+        "hosts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "The names it answers for, such as `example.com` or `*.example.com`. Without any, it takes all\nnames that nobody else has.",
+          "default": []
+        },
+        "default_on": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Addresses where it also takes the names that nobody has."
+        },
+        "routes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/Route"
+          },
+          "description": "Where each path goes."
+        },
+        "policies": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Names of `policies` whose rules come before its own.",
+          "default": []
+        },
+        "rules": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/Rule"
+          },
+          "description": "What happens to each request and each answer."
+        },
+        "compression": {
+          "description": "Packs answers, so that they are shorter on the way. `{}` is enough.",
+          "allOf": [
+            {
+              "$ref": "#/definitions/Compression"
+            }
+          ]
+        },
+        "visitor_cookie": {
+          "type": "string",
+          "description": "The name of a cookie that tells visitors apart. Rules know them as `visitor`."
+        },
+        "concurrent_requests": {
+          "type": "integer",
+          "description": "The most requests at the same time. More get a 503.",
+          "minimum": 0
+        },
+        "requests_per_second": {
+          "type": "integer",
+          "description": "The most new requests in a second. More get a 429.",
+          "minimum": 0
+        },
+        "unavailable": {
+          "description": "What clients get when no server is available.",
+          "allOf": [
+            {
+              "$ref": "#/definitions/Unavailable"
+            }
+          ]
+        }
+      },
+      "required": [
+        "name",
+        "listen",
+        "routes"
+      ],
+      "description": "One site or API: where clients come in, and what happens to their requests."
+    },
+    "Route": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "type": "string",
+          "description": "The path and everything below it. `/blog*` is everything that begins like this."
+        },
+        "exact": {
+          "type": "boolean",
+          "description": "Only this path, and nothing below it.",
+          "default": false
+        },
+        "matches": {
+          "type": "string",
+          "description": "Instead of `path`: a regular expression for the path."
+        },
+        "except": {
+          "type": "string",
+          "description": "With `matches`: another expression that takes something out again."
+        },
+        "before_matches": {
+          "type": "boolean",
+          "description": "No regular expression is tried when this is the longest path that fits.",
+          "default": false
+        },
+        "internal": {
+          "type": "boolean",
+          "description": "Only rules and other routes lead here. Clients get a 404.",
+          "default": false
+        },
+        "name": {
+          "type": "string",
+          "description": "A name that the rule `go_to` can use."
+        },
+        "pool": {
+          "type": "string",
+          "description": "The servers that answer."
+        },
+        "files": {
+          "description": "Answers with files of a folder. What isn't there goes on to `pool`, if there is one.",
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "$ref": "#/definitions/FilesTable"
+            }
+          ]
+        },
+        "policies": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Names of `policies` whose rules come before its own.",
+          "default": []
+        },
+        "rules": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/Rule"
+          },
+          "description": "What happens to requests of this route, after the rules of the virtual server."
+        },
+        "strip_prefix": {
+          "type": "boolean",
+          "description": "Takes `path` away before the request goes on.",
+          "default": false
+        },
+        "idle_seconds": {
+          "type": "integer",
+          "description": "How long nothing may move on it, such as in a chat. Without it, it is the one of `limits`.",
+          "minimum": 0
+        },
+        "max_request_bytes": {
+          "type": "integer",
+          "description": "The longest body of a request. Without it, it is the one of `limits`.",
+          "minimum": 0
+        },
+        "compression": {
+          "type": "boolean",
+          "description": "With `false`, its answers aren't packed.",
+          "default": true
+        },
+        "buffer": {
+          "description": "Takes in whole bodies before they go on.",
+          "allOf": [
+            {
+              "$ref": "#/definitions/Buffering"
+            }
+          ]
+        },
+        "webtransport": {
+          "description": "Lets sessions of WebTransport through.",
+          "allOf": [
+            {
+              "$ref": "#/definitions/WebTransport"
+            }
+          ]
+        },
+        "webrtc": {
+          "type": "string",
+          "description": "The name of a `webrtc`. What the servers answer here announces calls."
+        },
+        "mqtt": {
+          "type": "string",
+          "description": "The name of an `mqtt`, for devices that come over a WebSocket."
+        },
+        "ai": {
+          "type": "string",
+          "description": "The name of an `ai`, which answers."
+        },
+        "mcp": {
+          "type": "string",
+          "description": "The name of an `mcp`, which answers."
+        },
+        "dns": {
+          "type": "string",
+          "description": "The name of a `dns`, which answers questions over HTTPS."
+        },
+        "admin": {
+          "type": "boolean",
+          "description": "Answers with the config API. The rules have to find out who asks.",
+          "default": false
+        }
+      },
+      "description": "Where a path goes. An exact path counts first, then the regular expressions in their order, and\nthen the longest path."
+    },
+    "FilesTable": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "folder": {
+          "type": "string",
+          "description": "The folder."
+        },
+        "index": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "The file for the address of a folder."
+        },
+        "endings": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Also tries the name with these endings, such as `.html`.",
+          "default": []
+        },
+        "fallback": {
+          "type": "string",
+          "description": "A file of the folder for everything that isn't there, such as `/index.html`."
+        },
+        "otherwise": {
+          "type": "string",
+          "description": "The path to go on with when nothing is there, such as `/index.php${with_query}`. It can lead\nto another route."
+        },
+        "packed": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Sends `app.js.br` or `app.js.gz` instead of `app.js` to clients that can read it. `br`, `zstd`\nand `gzip`.",
+          "default": []
+        },
+        "listing": {
+          "type": "boolean",
+          "description": "Shows what is in a folder without an index.",
+          "default": false
+        },
+        "hidden": {
+          "type": "boolean",
+          "description": "Also sends files that begin with a dot, and scripts.",
+          "default": false
+        },
+        "charset": {
+          "type": "string",
+          "description": "The charset of texts.",
+          "default": "utf-8"
+        },
+        "types": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "More types, by the ending of the name.",
+          "default": {}
+        }
+      },
+      "required": [
+        "folder"
+      ],
+      "description": "Files of a folder."
+    },
+    "Rule": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "when": {
+          "type": "string",
+          "description": "The condition, such as `path starts_with '/api/' and method == 'POST'`."
+        },
+        "limit": {
+          "description": "Names of `limiters` that count this request.",
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ]
+        },
+        "password": {
+          "description": "Asks for a name and a password.",
+          "allOf": [
+            {
+              "$ref": "#/definitions/Password"
+            }
+          ]
+        },
+        "cors": {
+          "description": "Says which other websites may read the answers in a browser.",
+          "allOf": [
+            {
+              "$ref": "#/definitions/Cors"
+            }
+          ]
+        },
+        "csrf": {
+          "description": "Refuses forms and WebSockets of other websites.",
+          "allOf": [
+            {
+              "$ref": "#/definitions/Csrf"
+            }
+          ]
+        },
+        "token": {
+          "type": "string",
+          "description": "The name of `tokens`. Lets nobody in without a valid one."
+        },
+        "sign_in": {
+          "description": "The name of a `sign_ins`. Sends people to their identity provider.",
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "$ref": "#/definitions/UseSignIn"
+            }
+          ]
+        },
+        "api_key": {
+          "type": "string",
+          "description": "The name of `api_keys`. Lets nobody in without a valid key."
+        },
+        "signed_link": {
+          "description": "Only lets signed addresses in, as `limentin sign` makes them.",
+          "allOf": [
+            {
+              "$ref": "#/definitions/SignedLink"
+            }
+          ]
+        },
+        "credentials": {
+          "type": "string",
+          "description": "The name of a `credentials`, which the server gets."
+        },
+        "security_headers": {
+          "description": "Adds the headers that every page should have. `{}` is enough.",
+          "allOf": [
+            {
+              "$ref": "#/definitions/SecurityHeaders"
+            }
+          ]
+        },
+        "bots": {
+          "type": "string",
+          "description": "The name of a `bots`. Keeps programs out."
+        },
+        "filter": {
+          "description": "The name of a `filters` that looks for attacks, or `off`.",
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "$ref": "#/definitions/UseFilter"
+            }
+          ]
+        },
+        "ask": {
+          "description": "Asks a service of yours whether the request may go on.",
+          "allOf": [
+            {
+              "$ref": "#/definitions/Ask"
+            }
+          ]
+        },
+        "count": {
+          "description": "Names of `counters` that count this.",
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ]
+        },
+        "headers": {
+          "description": "Changes headers of the request.",
+          "allOf": [
+            {
+              "$ref": "#/definitions/Headers"
+            }
+          ]
+        },
+        "rewrite": {
+          "type": "string",
+          "description": "Another path for the server, such as `/product?id=${1}`."
+        },
+        "pool": {
+          "type": "string",
+          "description": "Another pool."
+        },
+        "plugin": {
+          "description": "Names of `plugins` that see the request.",
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ]
+        },
+        "cache": {
+          "description": "The name of a `caches` that keeps the answers.",
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "$ref": "#/definitions/Caching"
+            }
+          ]
+        },
+        "copy_to": {
+          "description": "The name of a pool that gets a copy. Nobody waits for its answer.",
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "$ref": "#/definitions/Copy"
+            }
+          ]
+        },
+        "fault": {
+          "description": "Breaks something on purpose, for tests.",
+          "allOf": [
+            {
+              "$ref": "#/definitions/Fault"
+            }
+          ]
+        },
+        "answer_headers": {
+          "description": "Changes headers of the answer.",
+          "allOf": [
+            {
+              "$ref": "#/definitions/Headers"
+            }
+          ]
+        },
+        "fix_redirects": {
+          "type": "boolean",
+          "description": "Repairs the `Location` of a server that doesn't know its public address.",
+          "default": false
+        },
+        "cookies": {
+          "description": "Repairs the cookies of a server that doesn't know its public address.",
+          "allOf": [
+            {
+              "$ref": "#/definitions/Cookies"
+            }
+          ]
+        },
+        "redirect": {
+          "description": "Sends the client to another address.",
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "$ref": "#/definitions/Redirect"
+            }
+          ]
+        },
+        "answer": {
+          "description": "Answers by itself.",
+          "allOf": [
+            {
+              "$ref": "#/definitions/Answer"
+            }
+          ]
+        },
+        "fetch": {
+          "description": "Takes the answer from a pool, such as an error page.",
+          "allOf": [
+            {
+              "$ref": "#/definitions/Fetch"
+            }
+          ]
+        },
+        "go_to": {
+          "type": "string",
+          "description": "Goes on with another route: its name, or a path. After an answer, that route answers instead."
+        },
+        "refuse": {
+          "type": "boolean",
+          "description": "Hangs up without an answer.",
+          "default": false
+        },
+        "timeouts": {
+          "description": "How long servers may take.",
+          "allOf": [
+            {
+              "$ref": "#/definitions/Timeouts"
+            }
+          ]
+        },
+        "last": {
+          "type": "boolean",
+          "description": "Skips the rules after this one.",
+          "default": false
+        }
+      },
+      "description": "Something that happens to a request, an answer or a connection. Without `when`, it always does."
+    },
+    "Password": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "file": {
+          "type": "string",
+          "description": "A file as `htpasswd -B` writes it."
+        },
+        "realm": {
+          "type": "string",
+          "description": "What the browser says that it is for.",
+          "default": "this site"
+        }
+      },
+      "required": [
+        "file"
+      ],
+      "description": "Asks for a name and a password."
+    },
+    "Cors": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "origins": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "The websites, such as `https://app.example.com` or `https://*.example.org`."
+        },
+        "methods": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "The methods that they may use.",
+          "default": [
+            "GET",
+            "HEAD",
+            "POST"
+          ]
+        },
+        "headers": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "The headers that they may send.",
+          "default": []
+        },
+        "show_headers": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "The headers of answers that they may read.",
+          "default": []
+        },
+        "credentials": {
+          "type": "boolean",
+          "description": "With the cookies of the visitor.",
+          "default": false
+        },
+        "seconds": {
+          "type": "integer",
+          "default": 600,
+          "minimum": 0,
+          "description": "How long a browser remembers it."
+        }
+      },
+      "required": [
+        "origins"
+      ],
+      "description": "Which other websites may read the answers in a browser."
+    },
+    "Csrf": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "trusted": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Websites that may, such as `https://shop.example.com`.",
+          "default": []
+        }
+      },
+      "description": "Refuses forms and WebSockets of other websites."
+    },
+    "UseSignIn": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "in": {
+          "type": "string",
+          "description": "The name of a `sign_ins`."
+        },
+        "optional": {
+          "type": "boolean",
+          "description": "Looks who it is, but lets everybody in.",
+          "default": false
+        }
+      },
+      "required": [
+        "in"
+      ],
+      "description": "A sign-in for some requests."
+    },
+    "SignedLink": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "secret_file": {
+          "type": "string",
+          "description": "The file with the secret, up to four lines with the newest first."
+        },
+        "for": {
+          "type": "string",
+          "description": "Whom a link is for, such as `${client}`."
+        }
+      },
+      "required": [
+        "secret_file"
+      ],
+      "description": "Only lets signed addresses in."
+    },
+    "SecurityHeaders": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "https_only_days": {
+          "type": "integer",
+          "description": "How long browsers only come over HTTPS. 0 leaves it out.",
+          "minimum": 0
+        },
+        "frames": {
+          "type": "string",
+          "description": "Who may show the page in a frame."
+        },
+        "referrer": {
+          "type": "string",
+          "description": "What other websites learn about where a visitor comes from."
+        },
+        "content": {
+          "type": "string",
+          "description": "Where a page may load things from (`Content-Security-Policy`)."
+        },
+        "features": {
+          "type": "string",
+          "description": "What a page may use, such as the camera (`Permissions-Policy`)."
+        }
+      },
+      "description": "Headers that every page should have. An answer that has one already keeps its own."
+    },
+    "UseFilter": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "The name of a `filters`."
+        },
+        "mode": {
+          "type": "string",
+          "description": "Another mode for these.",
+          "enum": [
+            "watch",
+            "block"
+          ]
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "description": "A filter for some requests."
+    },
+    "Ask": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "pool": {
+          "type": "string",
+          "description": "The pool with the service."
+        },
+        "path": {
+          "type": "string",
+          "description": "The path to ask for."
+        },
+        "copy_headers": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Headers of its answer that the server gets.",
+          "default": []
+        }
+      },
+      "required": [
+        "pool",
+        "path"
+      ],
+      "description": "Asks a service of yours whether a request may go on. A status from 200 to 299 is a yes."
+    },
+    "Headers": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "remove": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Names to take away.",
+          "default": []
+        },
+        "set": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Headers that then have only this value.",
+          "default": {}
+        },
+        "add": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Headers that are added to those that are there.",
+          "default": {}
+        }
+      },
+      "description": "Changes to headers, in this order."
+    },
+    "Caching": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "in": {
+          "type": "string",
+          "description": "The name of a `caches`.",
+          "default": ""
+        },
+        "seconds": {
+          "type": "integer",
+          "description": "How long, when the server doesn't say it.",
+          "minimum": 0
+        },
+        "statuses": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "description": "The same for other statuses, such as `{ 404 = 10, 500-599 = 1 }`.",
+          "default": {}
+        },
+        "ignore_server": {
+          "type": "boolean",
+          "description": "These times count more than what the server says.",
+          "default": false
+        },
+        "key": {
+          "description": "Keeps one answer for each of these, such as `${cookie.language}`.",
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ]
+        },
+        "without_query": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Parts of the query that change nothing, such as `utm_*`. The server never gets them.",
+          "default": []
+        },
+        "without_cookies": {
+          "type": "boolean",
+          "description": "Takes the cookies away from the request.",
+          "default": false
+        },
+        "without_headers": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Takes these headers away from the request.",
+          "default": []
+        },
+        "stale_on_error_seconds": {
+          "type": "integer",
+          "description": "Old answers for so long when the server fails.",
+          "minimum": 0
+        },
+        "stale_while_refresh_seconds": {
+          "type": "integer",
+          "description": "Old answers for so long while a new one comes.",
+          "minimum": 0
+        },
+        "parts_mb": {
+          "type": "integer",
+          "description": "Keeps long answers in parts of this size, and only those that somebody wanted.",
+          "minimum": 0
+        },
+        "obey_clients": {
+          "type": "boolean",
+          "description": "A client can ask for a new answer.",
+          "default": false
+        },
+        "tags_header": {
+          "type": "string",
+          "description": "The header in which the server names tags, for purges."
+        },
+        "tell_clients": {
+          "type": "boolean",
+          "description": "Says in the header `Cache-Status` where the answer came from.",
+          "default": false
+        }
+      },
+      "description": "Keeps answers."
+    },
+    "Copy": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "pool": {
+          "type": "string",
+          "description": "The pool."
+        },
+        "percent": {
+          "type": "number",
+          "default": 100.0,
+          "description": "The share of the requests."
+        }
+      },
+      "required": [
+        "pool"
+      ],
+      "description": "Sends a copy of requests to another pool."
+    },
+    "Fault": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "percent": {
+          "type": "number",
+          "default": 100.0,
+          "description": "The share of the requests."
+        },
+        "delay_ms": {
+          "type": "integer",
+          "default": 0,
+          "minimum": 0,
+          "description": "Waits so long."
+        },
+        "status": {
+          "type": "integer",
+          "description": "Answers with this status.",
+          "minimum": 0,
+          "maximum": 65535
+        }
+      },
+      "description": "Breaks something on purpose, for tests."
+    },
+    "Cookies": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "domain": {
+          "type": "string",
+          "description": "The domain."
+        },
+        "path": {
+          "type": "string",
+          "description": "The path."
+        },
+        "secure": {
+          "type": "boolean",
+          "description": "Only over TLS.",
+          "default": false
+        },
+        "http_only": {
+          "type": "boolean",
+          "description": "Scripts can't read them.",
+          "default": false
+        },
+        "same_site": {
+          "type": "string",
+          "description": "Whether other websites can send them along.",
+          "enum": [
+            "Strict",
+            "Lax",
+            "None"
+          ]
+        }
+      },
+      "description": "Changes to the cookies of a server."
+    },
+    "Redirect": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "to": {
+          "type": "string",
+          "description": "The address or the path."
+        },
+        "status": {
+          "type": "integer",
+          "default": 302,
+          "minimum": 0,
+          "maximum": 65535,
+          "description": "301, 302, 303, 307 or 308."
+        }
+      },
+      "required": [
+        "to"
+      ],
+      "description": "Sends the client to another address."
+    },
+    "Answer": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "type": "integer",
+          "description": "The status. Without it, it is 200, or the one that the answer has already.",
+          "minimum": 0,
+          "maximum": 65535
+        },
+        "text": {
+          "type": "string",
+          "description": "The text."
+        },
+        "file": {
+          "type": "string",
+          "description": "Instead of `text`: a file."
+        },
+        "content_type": {
+          "type": "string",
+          "description": "What it is.",
+          "default": "text/plain; charset=utf-8"
+        }
+      },
+      "description": "An answer of the gateway itself."
+    },
+    "Fetch": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "pool": {
+          "type": "string",
+          "description": "The pool."
+        },
+        "path": {
+          "type": "string",
+          "description": "The path to ask for."
+        },
+        "status": {
+          "type": "integer",
+          "description": "The status that the client gets.",
+          "minimum": 0,
+          "maximum": 65535
+        }
+      },
+      "required": [
+        "pool",
+        "path"
+      ],
+      "description": "Takes the answer from a pool, such as an error page."
+    },
+    "Timeouts": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "answer_ms": {
+          "type": "integer",
+          "description": "All tries together, until the answer begins.",
+          "minimum": 0
+        },
+        "try_ms": {
+          "type": "integer",
+          "description": "One server, until its answer begins.",
+          "minimum": 0
+        }
+      },
+      "description": "How long servers may take."
+    },
+    "Buffering": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "request_bytes": {
+          "type": "integer",
+          "default": 0,
+          "minimum": 0,
+          "description": "Takes in a request up to this length before a server gets it."
+        },
+        "answer_bytes": {
+          "type": "integer",
+          "default": 0,
+          "minimum": 0,
+          "description": "Takes an answer from the server as fast as it can, up to this length, for slow clients."
+        },
+        "answer_disk_bytes": {
+          "type": "integer",
+          "default": 0,
+          "minimum": 0,
+          "description": "What is longer goes to a file, up to this length."
+        }
+      },
+      "description": "How much of a body the gateway takes in before it goes on."
+    },
+    "WebTransport": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "$ref": "#/definitions/SessionLimits"
+        }
+      ],
+      "description": "`true`, `false` or a table with limits."
+    },
+    "SessionLimits": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "streams": {
+          "type": "integer",
+          "default": 100,
+          "minimum": 0,
+          "description": "The most open streams."
+        },
+        "datagrams_per_second": {
+          "type": "integer",
+          "description": "The most datagrams in a second. More are dropped.",
+          "minimum": 0
+        },
+        "idle_seconds": {
+          "type": "integer",
+          "default": 600,
+          "minimum": 0,
+          "description": "The session is over when nothing moved for so long."
+        },
+        "lifetime_seconds": {
+          "type": "integer",
+          "description": "The longest a session can last.",
+          "minimum": 0
+        }
+      },
+      "description": "The limits of one session of WebTransport."
+    },
+    "Compression": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "codings": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "What the gateway offers, the best first.",
+          "default": [
+            "zstd",
+            "br",
+            "gzip"
+          ]
+        },
+        "min_bytes": {
+          "type": "integer",
+          "default": 1024,
+          "minimum": 0,
+          "description": "Shorter answers go as they are."
+        },
+        "types": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "The content types that are worth it.",
+          "default": [
+            "application/javascript",
+            "application/json",
+            "application/manifest+json",
+            "application/wasm",
+            "application/xml",
+            "image/svg+xml",
+            "text/css",
+            "text/html",
+            "text/javascript",
+            "text/plain",
+            "text/xml"
+          ]
+        },
+        "private": {
+          "type": "boolean",
+          "description": "Also packs answers over TLS that depend on who asks. An attacker who can put text of their own\ninto such a page could guess secrets in it.",
+          "default": false
+        },
+        "unpack": {
+          "type": "boolean",
+          "description": "Unpacks answers for clients that can't.",
+          "default": false
+        }
+      },
+      "description": "Packs answers, so that they are shorter on the way."
+    },
+    "Unavailable": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "type": "integer",
+          "default": 503,
+          "minimum": 0,
+          "maximum": 65535,
+          "description": "The status."
+        },
+        "text": {
+          "type": "string",
+          "description": "The text.",
+          "default": "no server is available"
+        }
+      },
+      "description": "What clients get when no server is available."
+    },
+    "Stream": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Its name, for logs, metrics and the API."
+        },
+        "listen": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Where it listens, such as `0.0.0.0:5432`, or a range such as `0.0.0.0:6000-6099`."
+        },
+        "protocol": {
+          "type": "string",
+          "description": "What it carries.",
+          "default": "tcp",
+          "enum": [
+            "tcp",
+            "udp"
+          ]
+        },
+        "enabled": {
+          "type": "boolean",
+          "description": "With `false`, it takes no connections.",
+          "default": true
+        },
+        "hosts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Only for clients that ask for one of these names in their TLS handshake.",
+          "default": []
+        },
+        "pass_tls": {
+          "type": "boolean",
+          "description": "With `true`, nobody opens the TLS of the client on the way.",
+          "default": false
+        },
+        "start_tls": {
+          "type": "string",
+          "description": "How clients ask for TLS, when they don't begin with it.",
+          "enum": [
+            "postgres"
+          ]
+        },
+        "alpn": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "The protocols that it offers in the TLS handshake.",
+          "default": []
+        },
+        "pool": {
+          "type": "string",
+          "description": "Where connections go when no rule says otherwise."
+        },
+        "policies": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Names of `policies` whose rules come before its own.",
+          "default": []
+        },
+        "rules": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/Rule"
+          },
+          "description": "What happens to each new connection."
+        },
+        "keep_port": {
+          "type": "boolean",
+          "description": "With a range of ports: servers get each connection on the port that the client chose.",
+          "default": false
+        },
+        "idle_seconds": {
+          "type": "integer",
+          "description": "How long nothing may move before the gateway ends it.",
+          "minimum": 0
+        },
+        "connections": {
+          "type": "integer",
+          "description": "The most connections or sessions at the same time.",
+          "minimum": 0
+        },
+        "connections_per_second": {
+          "type": "integer",
+          "description": "The most new connections in a second.",
+          "minimum": 0
+        },
+        "answers": {
+          "type": "integer",
+          "description": "For UDP: how many datagrams answer one question. 1 for DNS.",
+          "minimum": 0
+        },
+        "answer_timeout_ms": {
+          "type": "integer",
+          "description": "For UDP with `answers`: how long a server may take before the next one is asked.",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "name",
+        "listen"
+      ],
+      "description": "TCP or UDP that isn't HTTP."
+    },
+    "ForwardProxy": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Its name, for logs and metrics."
+        },
+        "listen": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Where it listens."
+        },
+        "enabled": {
+          "type": "boolean",
+          "description": "With `false`, it takes no connections.",
+          "default": true
+        },
+        "protocols": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "`http`, `socks5` or both.",
+          "default": [
+            "http"
+          ]
+        },
+        "transparent": {
+          "type": "string",
+          "description": "For clients that know nothing of a proxy: how the network brings their connections here. Linux\nonly.",
+          "enum": [
+            "redirect",
+            "tproxy"
+          ]
+        },
+        "clients": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Networks that may use it."
+        },
+        "passwords": {
+          "type": "string",
+          "description": "A file as `htpasswd -B` writes it."
+        },
+        "tokens": {
+          "type": "string",
+          "description": "The name of `tokens`."
+        },
+        "client_certificates": {
+          "type": "boolean",
+          "description": "A certificate of the client is enough too.",
+          "default": false
+        },
+        "allow": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/Allow"
+          },
+          "description": "Where clients may go. Entries that fit add up."
+        },
+        "policies": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Names of `policies` whose rules come before its own.",
+          "default": []
+        },
+        "rules": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/Rule"
+          },
+          "description": "What happens to each request."
+        },
+        "source": {
+          "description": "The addresses of this computer that connections leave from.",
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ]
+        },
+        "next": {
+          "description": "Another proxy, for everything without `direct`.",
+          "allOf": [
+            {
+              "$ref": "#/definitions/NextProxy"
+            }
+          ]
+        },
+        "connections": {
+          "type": "integer",
+          "description": "The most connections at the same time.",
+          "minimum": 0
+        },
+        "connections_per_second": {
+          "type": "integer",
+          "description": "The most new connections in a second.",
+          "minimum": 0
+        },
+        "connections_per_client": {
+          "type": "integer",
+          "default": 1000,
+          "minimum": 0,
+          "description": "The most connections of one address."
+        },
+        "idle_seconds": {
+          "type": "integer",
+          "default": 600,
+          "minimum": 0,
+          "description": "A tunnel ends when nothing moved for so long."
+        },
+        "udp_idle_seconds": {
+          "type": "integer",
+          "default": 120,
+          "minimum": 0,
+          "description": "The same for UDP."
+        }
+      },
+      "required": [
+        "name",
+        "listen",
+        "clients"
+      ],
+      "description": "The way out. Nothing is allowed until it is listed."
+    },
+    "Allow": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "to": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "Names, such as `*.example.com`, or networks."
+        },
+        "ports": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/Port"
+          },
+          "description": "The ports, such as `443` or `\"8000-8080\"`."
+        },
+        "clients": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Only for these networks.",
+          "default": []
+        },
+        "users": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Only for these users.",
+          "default": []
+        },
+        "private": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Networks inside that a name may lead to. Without it, only the public internet.",
+          "default": []
+        },
+        "udp": {
+          "type": "boolean",
+          "description": "Also UDP, for HTTP/3 and calls.",
+          "default": false
+        },
+        "direct": {
+          "type": "boolean",
+          "description": "Not over `next`.",
+          "default": false
+        }
+      },
+      "required": [
+        "to"
+      ],
+      "description": "Where clients may go."
+    },
+    "Port": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "maximum": 65535,
+          "minimum": 0
+        },
+        {
+          "type": "string"
+        }
+      ],
+      "description": "`443`, or `\"8000-8080\"`."
+    },
+    "NextProxy": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "address": {
+          "type": "string",
+          "description": "Its address."
+        },
+        "tls": {
+          "description": "Talks TLS to it.",
+          "allOf": [
+            {
+              "$ref": "#/definitions/PoolTls"
+            }
+          ]
+        },
+        "user": {
+          "type": "string",
+          "description": "The name that the gateway has there."
+        },
+        "password_file": {
+          "type": "string",
+          "description": "A file with the password."
+        }
+      },
+      "required": [
+        "address"
+      ],
+      "description": "Another proxy that connections go through."
+    },
+    "PoolTls": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "The name that the certificate of the server has to have. Without it, it is the one in\n`address`."
+        },
+        "names": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Instead of `name`: one of these is enough.",
+          "default": []
+        },
+        "authorities": {
+          "type": "string",
+          "description": "The file with the authorities that sign the certificates, in PEM. Without it, those of the\nsystem count."
+        },
+        "verify": {
+          "type": "boolean",
+          "description": "With `false`, any certificate will do. Somebody in between could then read everything.",
+          "default": true
+        },
+        "certificate": {
+          "type": "string",
+          "description": "The file with a certificate that the gateway shows to servers, in PEM."
+        },
+        "key": {
+          "type": "string",
+          "description": "The file with its private key, in PEM."
+        },
+        "min_version": {
+          "type": "string",
+          "description": "The oldest version that a server may use.",
+          "default": "1.2",
+          "enum": [
+            "1.2",
+            "1.3"
+          ]
+        },
+        "post_quantum": {
+          "type": "string",
+          "description": "Keys that a quantum computer can't find out. `required` refuses servers that can't.",
+          "default": "preferred",
+          "enum": [
+            "preferred",
+            "required",
+            "off"
+          ]
+        },
+        "post_quantum_certificates": {
+          "type": "boolean",
+          "description": "Only certificates that a quantum computer can't fake.",
+          "default": false
+        },
+        "alpn": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "The protocols to offer in the handshake, for a pool of streams.",
+          "default": []
+        },
+        "start_tls": {
+          "type": "string",
+          "description": "How servers want to be asked for TLS, when they don't begin with it.",
+          "enum": [
+            "postgres"
+          ]
+        }
+      },
+      "description": "TLS with servers."
+    },
+    "Mqtt": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Its name, for logs and routes."
+        },
+        "listen": {
+          "description": "Where devices come in. None for one that is only behind a route.",
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ]
+        },
+        "enabled": {
+          "type": "boolean",
+          "description": "With `false`, it takes no devices.",
+          "default": true
+        },
+        "pool": {
+          "type": "string",
+          "description": "The brokers."
+        },
+        "same_broker_by": {
+          "type": "string",
+          "description": "What leads a device to its broker.",
+          "default": "client",
+          "enum": [
+            "client",
+            "user"
+          ]
+        },
+        "passwords": {
+          "type": "string",
+          "description": "A file as `htpasswd -B` writes it."
+        },
+        "tokens": {
+          "type": "string",
+          "description": "The name of `tokens`, which devices send as their password."
+        },
+        "client_is": {
+          "type": "string",
+          "description": "The only name that a device may use, such as `${tls.client_name}`."
+        },
+        "broker_login": {
+          "description": "What brokers hear instead of the name and the password of the device.",
+          "allOf": [
+            {
+              "$ref": "#/definitions/BrokerLogin"
+            }
+          ]
+        },
+        "groups": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/Group"
+          },
+          "description": "What devices may do. The first that fits counts, and one that fits none is refused."
+        },
+        "policies": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Names of `policies` whose rules come before its own.",
+          "default": []
+        },
+        "rules": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/Rule"
+          },
+          "description": "They run once, when a device has said who it is."
+        },
+        "connections": {
+          "type": "integer",
+          "description": "The most devices at the same time.",
+          "minimum": 0
+        },
+        "connections_per_second": {
+          "type": "integer",
+          "description": "The most new devices in a second.",
+          "minimum": 0
+        },
+        "silence_seconds": {
+          "type": "integer",
+          "default": 3600,
+          "minimum": 0,
+          "description": "For devices that don't promise to say something in time."
+        },
+        "drain_seconds": {
+          "type": "integer",
+          "default": 60,
+          "minimum": 0,
+          "description": "Devices leave a broker one after the other in this time."
+        },
+        "largest_message_bytes": {
+          "type": "integer",
+          "default": 262144,
+          "minimum": 0,
+          "description": "The longest message."
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "description": "Connected devices and their brokers."
+    },
+    "BrokerLogin": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "user": {
+          "type": "string",
+          "description": "The name, such as `gateway-${mqtt.client}`."
+        },
+        "password_file": {
+          "type": "string",
+          "description": "A file with the password."
+        }
+      },
+      "required": [
+        "user"
+      ],
+      "description": "Who the gateway is for brokers."
+    },
+    "Group": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Its name, for logs."
+        },
+        "when": {
+          "type": "string",
+          "description": "Which devices, such as `mqtt.client starts_with 'sensor-'`."
+        },
+        "publish": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Topics that they may write to. Without it, all."
+        },
+        "subscribe": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Topics that they may listen to. Without it, all."
+        },
+        "messages_per_second": {
+          "type": "integer",
+          "description": "The most messages in a second. The gateway then reads slower.",
+          "minimum": 0
+        },
+        "largest_message_bytes": {
+          "type": "integer",
+          "description": "The longest message.",
+          "minimum": 0
+        },
+        "refused_messages": {
+          "type": "string",
+          "description": "What happens after a message on another topic.",
+          "default": "drop",
+          "enum": [
+            "drop",
+            "disconnect"
+          ]
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "description": "What some devices may do."
+    },
+    "Dns": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Its name, for logs and routes."
+        },
+        "listen": {
+          "description": "Where it listens, over UDP and TCP. Over TLS, if that address has it. None for one that only\nanswers over HTTPS.",
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ]
+        },
+        "enabled": {
+          "type": "boolean",
+          "description": "With `false`, it answers nothing.",
+          "default": true
+        },
+        "zones": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Names of the `dns_zones` that it answers for. Without it, all."
+        },
+        "pool": {
+          "type": "string",
+          "description": "The servers that it asks for everything else."
+        },
+        "clients": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Networks that may ask for everything else. Without it, those that aren't public."
+        },
+        "policies": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Names of `policies` whose rules come before its own.",
+          "default": []
+        },
+        "rules": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/Rule"
+          },
+          "description": "What happens to each question."
+        },
+        "cache": {
+          "description": "How long answers are kept.",
+          "allOf": [
+            {
+              "$ref": "#/definitions/DnsCache"
+            }
+          ]
+        },
+        "same_answers_per_second": {
+          "type": "integer",
+          "default": 20,
+          "minimum": 0,
+          "description": "The most equal answers to one network over UDP. More are told to come over TCP."
+        },
+        "answer_timeout_ms": {
+          "type": "integer",
+          "default": 1000,
+          "minimum": 0,
+          "description": "How long a server may take before the next one is asked."
+        },
+        "idle_seconds": {
+          "type": "integer",
+          "default": 10,
+          "minimum": 0,
+          "description": "How long a connection may be silent."
+        },
+        "connections": {
+          "type": "integer",
+          "description": "The most connections at the same time.",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "description": "Answers questions of DNS."
+    },
+    "DnsCache": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "memory_mb": {
+          "type": "integer",
+          "default": 32,
+          "minimum": 0,
+          "description": "How much memory it takes."
+        },
+        "least_seconds": {
+          "type": "integer",
+          "default": 0,
+          "minimum": 0,
+          "description": "At least so long, whatever the answer says."
+        },
+        "most_seconds": {
+          "type": "integer",
+          "default": 86400,
+          "minimum": 0,
+          "description": "At most so long."
+        },
+        "stale_seconds": {
+          "type": "integer",
+          "default": 86400,
+          "minimum": 0,
+          "description": "Old answers for so long when no server answers."
+        }
+      },
+      "description": "How long answers are kept."
+    },
+    "DnsZone": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "The name, such as `shop.example`."
+        },
+        "name_servers": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "The names of all servers that answer for it.",
+          "default": []
+        },
+        "contact": {
+          "type": "string",
+          "description": "Who takes care of it, such as `hostmaster@shop.example`."
+        },
+        "seconds": {
+          "type": "integer",
+          "default": 3600,
+          "minimum": 0,
+          "description": "How long others may keep an answer that says nothing about it."
+        },
+        "file": {
+          "type": "string",
+          "description": "A zone file."
+        },
+        "records": {
+          "type": "string",
+          "description": "Instead: the lines of a zone file."
+        },
+        "names": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/DnsName"
+          },
+          "description": "Names that lead to `sites`."
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "description": "A zone that the gateway answers for."
+    },
+    "DnsName": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "The name in the zone. `@` is the zone itself."
+        },
+        "sites": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "$ref": "#/definitions/DnsSite"
+              }
+            ]
+          },
+          "description": "The sites. The name of one is enough."
+        },
+        "seconds": {
+          "type": "integer",
+          "default": 30,
+          "minimum": 0,
+          "description": "How long others may keep the answer."
+        },
+        "https": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Protocols for an HTTPS record, such as `h3` and `h2`.",
+          "default": []
+        },
+        "answers": {
+          "type": "integer",
+          "default": 1,
+          "minimum": 0,
+          "description": "How many sites one answer names."
+        },
+        "stay": {
+          "type": "boolean",
+          "description": "A network keeps its site for as long as nothing changes.",
+          "default": false
+        }
+      },
+      "required": [
+        "name",
+        "sites"
+      ],
+      "description": "A name that leads to a site that works."
+    },
+    "DnsSite": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "site": {
+          "type": "string",
+          "description": "The name of a `sites`."
+        },
+        "when": {
+          "type": "string",
+          "description": "For whom, such as `table.continent == 'EU'`."
+        },
+        "weight": {
+          "type": "integer",
+          "default": 1,
+          "minimum": 0,
+          "description": "How much it gets compared with the others."
+        },
+        "group": {
+          "type": "integer",
+          "default": 0,
+          "minimum": 0,
+          "description": "Sites with a higher number only help when all with a lower one are gone."
+        }
+      },
+      "required": [
+        "site"
+      ],
+      "description": "A site for a name. Those whose `when` holds come first, then the lowest `group`."
+    },
+    "Site": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Its name, for `dns_zones`."
+        },
+        "addresses": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Its public addresses."
+        },
+        "pools": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "It works while there is a server in all of these.",
+          "default": []
+        },
+        "gateways": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "The gateways that stand there and say so. Without any, this gateway looks by itself.",
+          "default": []
+        },
+        "enabled": {
+          "type": "boolean",
+          "description": "With `false`, nobody is sent there.",
+          "default": true
+        }
+      },
+      "required": [
+        "name",
+        "addresses"
+      ],
+      "description": "One place where the services run, such as a data center."
+    },
+    "Provider": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Its name, for `to` and `otherwise`."
+        },
+        "pool": {
+          "type": "string",
+          "description": "The pool with its servers."
+        },
+        "speaks": {
+          "type": "string",
+          "description": "Whose words it understands. The gateway translates.",
+          "default": "openai",
+          "enum": [
+            "openai",
+            "anthropic"
+          ]
+        },
+        "key_file": {
+          "type": "string",
+          "description": "A file with the key that the gateway adds."
+        },
+        "base_path": {
+          "type": "string",
+          "description": "What stands before `/chat/completions` there.",
+          "default": "/v1"
+        },
+        "load_path": {
+          "type": "string",
+          "description": "Where its servers say how busy they are, such as `/metrics`."
+        },
+        "pass_headers": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Headers of clients that may go on to it.",
+          "default": []
+        }
+      },
+      "required": [
+        "name",
+        "pool"
+      ],
+      "description": "Somebody who has AI models."
+    },
+    "Ai": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Its name, for routes."
+        },
+        "models": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/Model"
+          },
+          "description": "The models that clients can ask for."
+        },
+        "budgets": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/Budget"
+          },
+          "description": "How much each user may use."
+        },
+        "usage_file": {
+          "type": "string",
+          "description": "A file that remembers what was used after a restart."
+        },
+        "largest_request_bytes": {
+          "type": "integer",
+          "default": 33554432,
+          "minimum": 0,
+          "description": "The longest request."
+        },
+        "first_word_seconds": {
+          "type": "integer",
+          "default": 120,
+          "minimum": 0,
+          "description": "How long somebody may take for the first word before the next one is asked."
+        },
+        "answer_seconds": {
+          "type": "integer",
+          "default": 600,
+          "minimum": 0,
+          "description": "How long a whole answer may take."
+        },
+        "capture_prompts": {
+          "type": "boolean",
+          "description": "Prompts can be in logs and captures.",
+          "default": false
+        }
+      },
+      "required": [
+        "name",
+        "models"
+      ],
+      "description": "AI models behind one address."
+    },
+    "Model": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "The name that clients use."
+        },
+        "aliases": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Other names for it. `gpt-*` stands for all that begin like this.",
+          "default": []
+        },
+        "when": {
+          "type": "string",
+          "description": "Only for requests for which this holds."
+        },
+        "to": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/Target"
+          },
+          "description": "Who answers. With several, `share` says who gets how much."
+        },
+        "otherwise": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/Target"
+          },
+          "description": "Who answers when none of `to` can, one after the other."
+        }
+      },
+      "required": [
+        "name",
+        "to"
+      ],
+      "description": "A model that clients can ask for."
+    },
+    "Target": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "provider": {
+          "type": "string",
+          "description": "The name of an `ai_providers`."
+        },
+        "model": {
+          "type": "string",
+          "description": "The name that the model has there."
+        },
+        "share": {
+          "type": "number",
+          "description": "Its share in percent."
+        },
+        "price": {
+          "description": "What it costs, for budgets.",
+          "allOf": [
+            {
+              "$ref": "#/definitions/Price"
+            }
+          ]
+        }
+      },
+      "required": [
+        "provider"
+      ],
+      "description": "A model of a provider."
+    },
+    "Price": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "input": {
+          "type": "number",
+          "description": "Of what goes in."
+        },
+        "cached_input": {
+          "type": "number",
+          "description": "Of what goes in and was there already."
+        },
+        "output": {
+          "type": "number",
+          "description": "Of what comes out."
+        }
+      },
+      "required": [
+        "input",
+        "output"
+      ],
+      "description": "The price of a million tokens, in whatever money you think in."
+    },
+    "Budget": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Its name, for logs."
+        },
+        "by": {
+          "type": "string",
+          "description": "Who is counted apart, such as `${user}`."
+        },
+        "when": {
+          "type": "string",
+          "description": "Only counts requests for which this holds."
+        },
+        "tokens": {
+          "type": "integer",
+          "description": "So many tokens.",
+          "minimum": 0
+        },
+        "cost": {
+          "type": "number",
+          "description": "So much money."
+        },
+        "per": {
+          "type": "string",
+          "description": "In what time.",
+          "enum": [
+            "minute",
+            "hour",
+            "day",
+            "month"
+          ]
+        }
+      },
+      "required": [
+        "name",
+        "by",
+        "per"
+      ],
+      "description": "How much each user may use."
+    },
+    "Mcp": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Its name, for routes."
+        },
+        "pool": {
+          "type": "string",
+          "description": "The pool with the servers that have the tools."
+        },
+        "tools": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/Tools"
+          },
+          "description": "Who may use which. The first that fits counts."
+        },
+        "largest_message_bytes": {
+          "type": "integer",
+          "default": 33554432,
+          "minimum": 0,
+          "description": "The longest message."
+        }
+      },
+      "required": [
+        "name",
+        "pool"
+      ],
+      "description": "Tools that AI models can call."
+    },
+    "Tools": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "when": {
+          "type": "string",
+          "description": "For whom, such as `user == 'research'`."
+        },
+        "allow": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "The tools, such as `read_*`.",
+          "default": []
+        },
+        "deny": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Tools of these that are left out.",
+          "default": []
+        }
+      },
+      "description": "Which tools somebody may use."
+    },
+    "Pool": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Its name, for routes and rules."
+        },
+        "servers": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "$ref": "#/definitions/Server"
+              }
+            ]
+          },
+          "description": "The servers. An address is enough: `10.0.0.1:80`, `app.internal:80` or `unix:/run/app.sock`."
+        },
+        "balance": {
+          "type": "string",
+          "description": "Who gets the next request.",
+          "default": "round-robin",
+          "enum": [
+            "round-robin",
+            "least-connections",
+            "least-time",
+            "random",
+            "hash"
+          ]
+        },
+        "hash": {
+          "type": "string",
+          "description": "With `balance = \"hash\"`: what leads to a server. `client`, `path`, `header:<name>` or\n`cookie:<name>`."
+        },
+        "sticky": {
+          "description": "Keeps each client on its server.",
+          "allOf": [
+            {
+              "$ref": "#/definitions/Sticky"
+            }
+          ]
+        },
+        "health": {
+          "description": "Asks the servers again and again whether they work.",
+          "allOf": [
+            {
+              "$ref": "#/definitions/Health"
+            }
+          ]
+        },
+        "passive": {
+          "description": "Learns from real requests which servers don't work.",
+          "allOf": [
+            {
+              "$ref": "#/definitions/Passive"
+            }
+          ]
+        },
+        "retry": {
+          "description": "Asks another server when one fails. A request that may have had an effect is never repeated.",
+          "allOf": [
+            {
+              "$ref": "#/definitions/Retry"
+            }
+          ]
+        },
+        "queue": {
+          "description": "Lets requests wait while every server is at its limit.",
+          "allOf": [
+            {
+              "$ref": "#/definitions/Queue"
+            }
+          ]
+        },
+        "adaptive": {
+          "description": "Finds out by itself how many requests at once the servers answer quickly.",
+          "allOf": [
+            {
+              "$ref": "#/definitions/Adaptive"
+            }
+          ]
+        },
+        "failing": {
+          "description": "Refuses most requests at once while most answers are errors.",
+          "allOf": [
+            {
+              "$ref": "#/definitions/Failing"
+            }
+          ]
+        },
+        "slow_start_seconds": {
+          "type": "integer",
+          "default": 0,
+          "minimum": 0,
+          "description": "How long it takes until a server that came back gets its full share."
+        },
+        "min_available": {
+          "type": "integer",
+          "default": 1,
+          "minimum": 0,
+          "description": "Servers of the next group help when fewer than so many work."
+        },
+        "send_proxy_protocol": {
+          "type": "string",
+          "description": "Tells servers who the client is, with a header in front of each connection.",
+          "enum": [
+            "v1",
+            "v2"
+          ]
+        },
+        "http2": {
+          "type": "boolean",
+          "description": "Talks HTTP/2 to the servers. It is on with `tls`, and gRPC needs it."
+        },
+        "http3": {
+          "description": "Talks HTTP/3 to the servers while UDP gets through. `\"only\"` never goes back to TCP.",
+          "allOf": [
+            {
+              "$ref": "#/definitions/PoolHttp3"
+            }
+          ]
+        },
+        "tls": {
+          "description": "Talks TLS to the servers. `{}` is enough.",
+          "allOf": [
+            {
+              "$ref": "#/definitions/PoolTls"
+            }
+          ]
+        },
+        "resolve_seconds": {
+          "type": "integer",
+          "default": 10,
+          "minimum": 0,
+          "description": "How often the names of servers are looked up again."
+        },
+        "source": {
+          "description": "The addresses of this computer that servers see, or `client` for the one of the client.",
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ]
+        },
+        "agent": {
+          "description": "A program on each server that says how much work it can take.",
+          "allOf": [
+            {
+              "$ref": "#/definitions/Agent"
+            }
+          ]
+        },
+        "picker": {
+          "description": "A program that chooses the server, with the Endpoint Picker Protocol of Kubernetes.",
+          "allOf": [
+            {
+              "$ref": "#/definitions/Picker"
+            }
+          ]
+        },
+        "fastcgi": {
+          "description": "The servers run scripts and speak FastCGI, such as the one of PHP.",
+          "allOf": [
+            {
+              "$ref": "#/definitions/FastCgi"
+            }
+          ]
+        }
+      },
+      "required": [
+        "name",
+        "servers"
+      ],
+      "description": "Servers that stand in for each other."
+    },
+    "Server": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "address": {
+          "type": "string",
+          "description": "Its address: `10.0.0.1:80`, `app.internal:80` or `unix:/run/app.sock`."
+        },
+        "weight": {
+          "type": "integer",
+          "default": 1,
+          "minimum": 0,
+          "description": "How much it gets compared with the others."
+        },
+        "group": {
+          "type": "integer",
+          "default": 0,
+          "minimum": 0,
+          "description": "Servers with a higher number only help when those with a lower one are too few."
+        },
+        "connections": {
+          "type": "integer",
+          "description": "The most requests at the same time.",
+          "minimum": 0
+        },
+        "state": {
+          "type": "string",
+          "description": "With `drain`, only clients that belong to it still come. With `offline`, nobody does.",
+          "default": "enabled",
+          "enum": [
+            "enabled",
+            "drain",
+            "offline"
+          ]
+        }
+      },
+      "required": [
+        "address"
+      ],
+      "description": "One server of a pool."
+    },
+    "Sticky": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "by": {
+          "type": "string",
+          "description": "What tells clients apart: `own-cookie`, `client`, `path`, `header:<name>` or `cookie:<name>`."
+        },
+        "cookie": {
+          "type": "string",
+          "description": "The name of the cookie of the gateway, with `own-cookie`."
+        },
+        "seconds": {
+          "type": "integer",
+          "description": "How long it lasts after the last request.",
+          "minimum": 0
+        },
+        "entries": {
+          "type": "integer",
+          "default": 100000,
+          "minimum": 0,
+          "description": "The most clients that are remembered."
+        },
+        "refuse_when_down": {
+          "type": "boolean",
+          "description": "Answers with an error instead of another server when that server is gone.",
+          "default": false
+        }
+      },
+      "required": [
+        "by"
+      ],
+      "description": "Keeps each client on its server."
+    },
+    "Health": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "type": "string",
+          "description": "Asks for this path over HTTP. With `fastcgi`, it is the `ping.path` of PHP."
+        },
+        "grpc": {
+          "type": "string",
+          "description": "Asks the health service of gRPC about this service."
+        },
+        "host": {
+          "type": "string",
+          "description": "The host to ask for."
+        },
+        "statuses": {
+          "type": "string",
+          "description": "The statuses that are good, such as `200-299,401`."
+        },
+        "protocol": {
+          "type": "string",
+          "description": "What to use for `send`, `expect` and `dns`.",
+          "enum": [
+            "tcp",
+            "udp"
+          ]
+        },
+        "send": {
+          "type": "string",
+          "description": "Sends this text, or bytes as in `hex:0a0b`."
+        },
+        "expect": {
+          "type": "string",
+          "description": "The answer has to have this in it."
+        },
+        "dns": {
+          "type": "string",
+          "description": "Asks a DNS server for this name."
+        },
+        "mqtt": {
+          "type": "boolean",
+          "description": "Says hello to a broker as a device would.",
+          "default": false
+        },
+        "command": {
+          "type": "string",
+          "description": "Runs this program with the address and the port. The server works when it ends with 0."
+        },
+        "interval_seconds": {
+          "type": "integer",
+          "default": 5,
+          "minimum": 0,
+          "description": "How often."
+        },
+        "timeout_seconds": {
+          "type": "integer",
+          "default": 2,
+          "minimum": 0,
+          "description": "How long an answer may take."
+        },
+        "rise": {
+          "type": "integer",
+          "default": 2,
+          "minimum": 0,
+          "description": "How many good answers bring a server back."
+        },
+        "fall": {
+          "type": "integer",
+          "default": 3,
+          "minimum": 0,
+          "description": "How many bad answers take a server out."
+        }
+      },
+      "description": "Asks servers again and again whether they work. Without any of the questions, it only connects."
+    },
+    "Passive": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "failures": {
+          "type": "integer",
+          "default": 3,
+          "minimum": 0,
+          "description": "After so many failures in a row, a server gets a break."
+        },
+        "pause_seconds": {
+          "type": "integer",
+          "default": 10,
+          "minimum": 0,
+          "description": "How long that break is."
+        }
+      },
+      "description": "Learns from real requests which servers don't work."
+    },
+    "Retry": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "attempts": {
+          "type": "integer",
+          "default": 2,
+          "minimum": 0,
+          "description": "The most servers for one request, with the first."
+        },
+        "within_seconds": {
+          "type": "integer",
+          "default": 5,
+          "minimum": 0,
+          "description": "No new try begins after this time."
+        },
+        "percent": {
+          "type": "integer",
+          "default": 20,
+          "minimum": 0,
+          "description": "The most tries compared with the requests, so that a broken pool isn't asked twice as much."
+        },
+        "statuses": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "maximum": 65535,
+            "minimum": 0
+          },
+          "description": "Answers with these statuses count as a failure too, such as 503.",
+          "default": []
+        },
+        "again": {
+          "type": "boolean",
+          "description": "Asks the same server again when there is no other one.",
+          "default": false
+        },
+        "pause_ms": {
+          "type": "integer",
+          "default": 0,
+          "minimum": 0,
+          "description": "Waits so long before each other try."
+        }
+      },
+      "description": "Asks another server when one fails."
+    },
+    "Queue": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "length": {
+          "type": "integer",
+          "description": "The most that wait.",
+          "minimum": 0
+        },
+        "timeout_seconds": {
+          "type": "integer",
+          "description": "The longest that one waits.",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "length",
+        "timeout_seconds"
+      ],
+      "description": "Where requests wait while every server is at its limit."
+    },
+    "Adaptive": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "min": {
+          "type": "integer",
+          "default": 1,
+          "minimum": 0,
+          "description": "Never less than this."
+        },
+        "max": {
+          "type": "integer",
+          "default": 1000,
+          "minimum": 0,
+          "description": "Never more than this."
+        }
+      },
+      "description": "The limit of requests at once that the gateway finds out by itself."
+    },
+    "Failing": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "percent": {
+          "type": "integer",
+          "description": "The share of errors from which on requests are refused.",
+          "minimum": 0
+        },
+        "seconds": {
+          "type": "integer",
+          "default": 10,
+          "minimum": 0,
+          "description": "The time that is looked at."
+        },
+        "requests": {
+          "type": "integer",
+          "default": 20,
+          "minimum": 0,
+          "description": "The least requests in that time."
+        }
+      },
+      "required": [
+        "percent"
+      ],
+      "description": "When a pool counts as broken."
+    },
+    "PoolHttp3": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "string"
+        }
+      ],
+      "description": "`true`, `false` or `\"only\"`."
+    },
+    "Agent": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "port": {
+          "type": "integer",
+          "description": "Its port.",
+          "minimum": 0,
+          "maximum": 65535
+        },
+        "interval_seconds": {
+          "type": "integer",
+          "default": 5,
+          "minimum": 0,
+          "description": "How often it is asked."
+        }
+      },
+      "required": [
+        "port"
+      ],
+      "description": "A program on each server that says `50%`, `drain` or `down`."
+    },
+    "Picker": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "pool": {
+          "type": "string",
+          "description": "The pool with the program that chooses."
+        },
+        "open": {
+          "type": "boolean",
+          "description": "Goes on without it when it doesn't answer.",
+          "default": false
+        },
+        "timeout_seconds": {
+          "type": "integer",
+          "default": 10,
+          "minimum": 0,
+          "description": "How long it may take."
+        },
+        "largest_request_bytes": {
+          "type": "integer",
+          "default": 33554432,
+          "minimum": 0,
+          "description": "The longest request that it gets to see."
+        }
+      },
+      "required": [
+        "pool"
+      ],
+      "description": "Chooses the servers of a pool."
+    },
+    "FastCgi": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "folder": {
+          "type": "string",
+          "description": "Where the server finds the scripts."
+        },
+        "follow_links": {
+          "type": "boolean",
+          "description": "Tells the server where links in `folder` lead.",
+          "default": false
+        },
+        "script": {
+          "type": "string",
+          "description": "This script for every request."
+        },
+        "index": {
+          "type": "string",
+          "description": "The script for the address of a folder.",
+          "default": "index.php"
+        },
+        "ending": {
+          "type": "string",
+          "description": "How the names of scripts end.",
+          "default": ".php"
+        },
+        "params": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "More values for the script. An empty text takes one away.",
+          "default": {}
+        },
+        "keep": {
+          "type": "integer",
+          "default": 0,
+          "minimum": 0,
+          "description": "How many connections to each server stay open."
+        },
+        "unknown_length_bytes": {
+          "type": "integer",
+          "default": 1048576,
+          "minimum": 0,
+          "description": "The longest body of a request that doesn't say its length."
+        }
+      },
+      "required": [
+        "folder"
+      ],
+      "description": "Servers that run scripts."
+    },
+    "Listener": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "address": {
+          "type": "string",
+          "description": "The address, written as in `listen`."
+        },
+        "protocol": {
+          "type": "string",
+          "description": "Whether the options are for TCP, which includes HTTP/3, or for a UDP stream.",
+          "default": "tcp",
+          "enum": [
+            "tcp",
+            "udp"
+          ]
+        },
+        "interface": {
+          "type": "string",
+          "description": "Only the traffic of this network interface, such as `eth0`. Linux only."
+        },
+        "proxy_protocol": {
+          "type": "boolean",
+          "description": "Connections begin with a PROXY protocol header, which says who the client is. Only\n`trusted_proxies` can send one.",
+          "default": false
+        },
+        "backlog": {
+          "type": "integer",
+          "description": "How many connections may wait to be accepted.",
+          "minimum": 0
+        },
+        "keepalive": {
+          "type": "boolean",
+          "description": "Whether the system checks if silent clients are still there."
+        },
+        "receive_buffer": {
+          "type": "integer",
+          "description": "What the system keeps of what clients send, in bytes.",
+          "minimum": 0
+        },
+        "send_buffer": {
+          "type": "integer",
+          "description": "What the system keeps of what clients get, in bytes.",
+          "minimum": 0
+        },
+        "http2": {
+          "type": "boolean",
+          "description": "HTTP/2. It is on with TLS, and off without."
+        },
+        "http3": {
+          "type": "boolean",
+          "description": "HTTP/3. It is on with TLS when it can work. With `true`, it is an error when it can't."
+        },
+        "http3_port": {
+          "type": "integer",
+          "description": "The UDP port that clients are told, when something in between changes it.",
+          "minimum": 0,
+          "maximum": 65535
+        },
+        "tls": {
+          "description": "TLS, with its certificates.",
+          "allOf": [
+            {
+              "$ref": "#/definitions/Tls"
+            }
+          ]
+        }
+      },
+      "required": [
+        "address"
+      ],
+      "description": "Options of one address."
+    },
+    "Tls": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "certificates": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Names of `certificates`. The name that a client asks for chooses one, and otherwise it is the\nfirst."
+        },
+        "min_version": {
+          "type": "string",
+          "description": "The oldest version that a client may use.",
+          "default": "1.2",
+          "enum": [
+            "1.2",
+            "1.3"
+          ]
+        },
+        "client_certificates": {
+          "description": "Asks clients for a certificate.",
+          "allOf": [
+            {
+              "$ref": "#/definitions/ClientCertificates"
+            }
+          ]
+        },
+        "post_quantum": {
+          "type": "string",
+          "description": "Keys that a quantum computer can't find out. `required` refuses clients that can't, and needs\n`min_version` 1.3.",
+          "default": "preferred",
+          "enum": [
+            "preferred",
+            "required",
+            "off"
+          ]
+        },
+        "early_data": {
+          "type": "boolean",
+          "description": "Clients that come back send their first GET at once. Somebody who recorded it could send it\nagain, so it only suits what changes nothing.",
+          "default": false
+        }
+      },
+      "required": [
+        "certificates"
+      ],
+      "description": "TLS with clients."
+    },
+    "ClientCertificates": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "authorities": {
+          "type": "string",
+          "description": "The file with the authorities that sign them, in PEM."
+        },
+        "required": {
+          "type": "boolean",
+          "description": "With `false`, clients without one get in too.",
+          "default": true
+        },
+        "verify": {
+          "type": "boolean",
+          "description": "With `false`, any certificate gets in, and only rules can tell.",
+          "default": true
+        },
+        "revoked": {
+          "type": "string",
+          "description": "A file with the certificates that don't count any more, in PEM or DER."
+        },
+        "post_quantum_certificates": {
+          "type": "boolean",
+          "description": "Only certificates that a quantum computer can't fake.",
+          "default": false
+        }
+      },
+      "required": [
+        "authorities"
+      ],
+      "description": "What clients have to show."
+    },
+    "Certificate": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Its name, for `tls`."
+        },
+        "certificate": {
+          "type": "string",
+          "description": "The file with the certificate and those between it and its authority, in PEM."
+        },
+        "key": {
+          "type": "string",
+          "description": "The file with the private key, in PEM."
+        },
+        "ocsp": {
+          "type": "string",
+          "description": "A file with proof that it isn't revoked, in DER."
+        },
+        "hosts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Instead of files: the names it is for. The gateway gets it with `acme` and renews it.",
+          "default": []
+        },
+        "serve": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "The names of clients who get it, whatever it says itself. `*` is everybody.",
+          "default": []
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "description": "One certificate. It comes from two files, or with `hosts` from an authority."
+    },
+    "Acme": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "folder": {
+          "type": "string",
+          "description": "The folder where it keeps the certificates and its account."
+        },
+        "terms_agreed": {
+          "type": "boolean",
+          "description": "You agree with the terms of the authority."
+        },
+        "contact": {
+          "type": "string",
+          "description": "Where the authority can write to, such as `mailto:admin@example.com`."
+        },
+        "directory": {
+          "type": "string",
+          "description": "The address of the authority.",
+          "default": "https://acme-v02.api.letsencrypt.org/directory"
+        },
+        "authorities": {
+          "type": "string",
+          "description": "A file with the authorities to trust when talking to it, for tests."
+        },
+        "dns_command": {
+          "type": "string",
+          "description": "A program that changes DNS, for names with a star. It runs as `<command> add|remove <name>\n<value>`."
+        },
+        "dns_seconds": {
+          "type": "integer",
+          "default": 30,
+          "minimum": 0,
+          "description": "How long to wait after such a change."
+        }
+      },
+      "required": [
+        "folder",
+        "terms_agreed"
+      ],
+      "description": "Where the gateway gets certificates by itself."
+    },
+    "Limits": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "connections": {
+          "type": "integer",
+          "default": 10000,
+          "minimum": 0,
+          "description": "The most open connections of clients on each address."
+        },
+        "udp_sessions": {
+          "type": "integer",
+          "default": 10000,
+          "minimum": 0,
+          "description": "The most sessions of UDP streams, all together."
+        },
+        "header_timeout_seconds": {
+          "type": "integer",
+          "default": 30,
+          "minimum": 0,
+          "description": "How long a client may take for the header of a request."
+        },
+        "connect_timeout_seconds": {
+          "type": "integer",
+          "default": 5,
+          "minimum": 0,
+          "description": "How long connecting to a server may take."
+        },
+        "idle_timeout_seconds": {
+          "type": "integer",
+          "default": 60,
+          "minimum": 0,
+          "description": "How long nothing may move on a connection."
+        },
+        "shutdown_timeout_seconds": {
+          "type": "integer",
+          "default": 30,
+          "minimum": 0,
+          "description": "How long open requests may go on when the gateway stops."
+        },
+        "max_request_bytes": {
+          "type": "integer",
+          "default": 0,
+          "minimum": 0,
+          "description": "The longest body of a request. 0 is no limit."
+        },
+        "inspect_bytes": {
+          "type": "integer",
+          "default": 65536,
+          "minimum": 0,
+          "description": "How much of a body rules can see. A longer one is refused when a rule needs it."
+        },
+        "buffer_folder": {
+          "type": "string",
+          "description": "The folder for answers that wait on disk. Without it, the one of the system for such files."
+        }
+      },
+      "description": "Limits for the whole gateway."
+    },
+    "WebRtc": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Its name, for routes."
+        },
+        "listen": {
+          "type": "string",
+          "description": "The UDP address where media comes in."
+        },
+        "public": {
+          "description": "Where clients find that address, when it is another one.",
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ]
+        },
+        "calls": {
+          "type": "integer",
+          "default": 10000,
+          "minimum": 0,
+          "description": "The most calls at the same time."
+        },
+        "calls_per_client": {
+          "type": "integer",
+          "default": 100,
+          "minimum": 0,
+          "description": "The most calls from one address."
+        },
+        "paths_per_call": {
+          "type": "integer",
+          "default": 8,
+          "minimum": 0,
+          "description": "The most addresses that a client may use for one call."
+        },
+        "silence_seconds": {
+          "type": "integer",
+          "default": 60,
+          "minimum": 0,
+          "description": "A call is over when nothing came from its client for so long."
+        },
+        "relay": {
+          "description": "For networks without UDP: carries the packets over TLS.",
+          "allOf": [
+            {
+              "$ref": "#/definitions/Relay"
+            }
+          ]
+        }
+      },
+      "required": [
+        "name",
+        "listen"
+      ],
+      "description": "Calls between browsers and media servers."
+    },
+    "Relay": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "listen": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "The address, which can be the one of a virtual server with TLS."
+        },
+        "urls": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "What clients are told, such as `turns:calls.example.com:443?transport=tcp`."
+        },
+        "secret_file": {
+          "type": "string",
+          "description": "A file with the secret for the passwords. Without it, the gateway makes one."
+        },
+        "lifetime_seconds": {
+          "type": "integer",
+          "default": 86400,
+          "minimum": 0,
+          "description": "How long a password counts."
+        }
+      },
+      "required": [
+        "listen",
+        "urls"
+      ],
+      "description": "Carries the packets of calls over TLS, as a TURN server."
+    },
+    "Quic": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "address_check": {
+          "type": "string",
+          "description": "When new clients have to show that their address is their own, which costs one round trip.",
+          "default": "under-load",
+          "enum": [
+            "under-load",
+            "always"
+          ]
+        },
+        "connections_per_client": {
+          "type": "integer",
+          "default": 256,
+          "minimum": 0,
+          "description": "The most connections of one address before that address has to show that it is real."
+        },
+        "server_id": {
+          "type": "string",
+          "description": "The number of this gateway in hexadecimal, for a load balancer for UDP in front of several\ngateways."
+        },
+        "server_id_key": {
+          "type": "string",
+          "description": "The key that hides `server_id`, 32 hexadecimal digits. All gateways have the same."
+        },
+        "server_id_rotation": {
+          "type": "integer",
+          "default": 0,
+          "minimum": 0,
+          "maximum": 255,
+          "description": "Which of up to seven keys this is, while keys are replaced."
+        },
+        "debug_folder": {
+          "type": "string",
+          "description": "A folder that gets one file for each connection, in the format qlog."
+        }
+      },
+      "description": "Options of QUIC, which HTTP/3 runs on."
+    },
+    "Admin": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "socket": {
+          "type": "string",
+          "description": "The Unix socket that `limentin status` and the other commands use."
+        },
+        "users": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/User"
+          },
+          "description": "Who may use the API through a route with `admin = true`."
+        },
+        "change_log": {
+          "type": "string",
+          "description": "A file that gets a line for each change, and for each that was refused."
+        }
+      },
+      "description": "The config API."
+    },
+    "User": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "The name, as the rules of the route find it out."
+        },
+        "role": {
+          "type": "string",
+          "description": "A viewer only looks. An operator also drains servers, changes tables, purges and signs people\nout. An admin also changes the config.",
+          "enum": [
+            "viewer",
+            "operator",
+            "admin"
+          ]
+        }
+      },
+      "required": [
+        "name",
+        "role"
+      ],
+      "description": "Somebody who may use the config API."
+    },
+    "Cluster": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "listen": {
+          "type": "string",
+          "description": "Where they talk to each other, if that isn't the address in `members`."
+        },
+        "secret_file": {
+          "type": "string",
+          "description": "The file with the secret that they share, up to four lines with the newest first."
+        },
+        "members": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/Member"
+          },
+          "description": "All of them, with this one."
+        },
+        "members_from": {
+          "type": "string",
+          "description": "Instead: a name in DNS that stands for all of them, with the port."
+        },
+        "silence_seconds": {
+          "type": "integer",
+          "default": 3,
+          "minimum": 0,
+          "description": "One is gone when nothing came from it for so long."
+        },
+        "same_config": {
+          "type": "boolean",
+          "description": "With `false`, each gets its config from elsewhere.",
+          "default": true
+        },
+        "addresses": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/SharedAddress"
+          },
+          "description": "Addresses that one of them has, and the next one when that one is gone. Linux only."
+        }
+      },
+      "required": [
+        "secret_file"
+      ],
+      "description": "Gateways that work as one."
+    },
+    "Member": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Its name, as in `--name`."
+        },
+        "address": {
+          "type": "string",
+          "description": "Its address and port, over TCP and UDP."
+        },
+        "values": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "What the config means on this gateway by `${gateway.<name>}`.",
+          "default": {}
+        }
+      },
+      "required": [
+        "name",
+        "address"
+      ],
+      "description": "One of the gateways."
+    },
+    "SharedAddress": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "address": {
+          "type": "string",
+          "description": "The address with its network, such as `192.0.2.10/24`."
+        },
+        "interface": {
+          "type": "string",
+          "description": "The network interface, such as `eth0`."
+        },
+        "first": {
+          "type": "string",
+          "description": "The gateway that gets it back as soon as it can."
+        },
+        "gateways": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Only these can have it.",
+          "default": []
+        }
+      },
+      "required": [
+        "address",
+        "interface"
+      ],
+      "description": "An address that one of the gateways has."
+    },
+    "Policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "The name."
+        },
+        "rules": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/Rule"
+          },
+          "description": "The rules."
+        }
+      },
+      "required": [
+        "name",
+        "rules"
+      ],
+      "description": "Rules with a name, to use in several places."
+    },
+    "Table": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Its name, for rules."
+        },
+        "by": {
+          "type": "string",
+          "description": "What to look up, such as `${path}`."
+        },
+        "kind": {
+          "type": "string",
+          "description": "What the entries are: texts, networks, ranges such as `100-199`, or places from a MaxMind\nfile.",
+          "default": "text",
+          "enum": [
+            "text",
+            "network",
+            "range",
+            "place"
+          ]
+        },
+        "ignore_case": {
+          "type": "boolean",
+          "description": "Takes `A` and `a` for the same.",
+          "default": false
+        },
+        "entries": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "The entries.",
+          "default": {}
+        },
+        "patterns": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/TablePattern"
+          },
+          "description": "Regular expressions, for what isn't in `entries`."
+        },
+        "file": {
+          "type": "string",
+          "description": "A file with more entries, or the MaxMind file."
+        },
+        "value": {
+          "type": "string",
+          "description": "For places: which value of the file, such as `country.iso_code`."
+        },
+        "default": {
+          "type": "string",
+          "description": "The answer for everything else.",
+          "default": ""
+        }
+      },
+      "required": [
+        "name",
+        "by"
+      ],
+      "description": "Answers one text with another."
+    },
+    "TablePattern": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "matches": {
+          "type": "string",
+          "description": "The expression."
+        },
+        "value": {
+          "type": "string",
+          "description": "The answer. `${1}` is what the first pair of brackets found."
+        }
+      },
+      "required": [
+        "matches",
+        "value"
+      ],
+      "description": "A regular expression of a table."
+    },
+    "Split": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Its name, for rules."
+        },
+        "by": {
+          "type": "string",
+          "description": "What tells visitors apart, such as `${visitor}`."
+        },
+        "parts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/Part"
+          },
+          "description": "The parts."
+        }
+      },
+      "required": [
+        "name",
+        "by",
+        "parts"
+      ],
+      "description": "Shares visitors out. The same one always gets the same part."
+    },
+    "Part": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "type": "string",
+          "description": "What rules see."
+        },
+        "percent": {
+          "type": "number",
+          "description": "Its share."
+        },
+        "weight": {
+          "type": "integer",
+          "description": "Instead of percent: how much compared with the others.",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "value"
+      ],
+      "description": "One part of a split."
+    },
+    "Counter": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Its name, for rules."
+        },
+        "by": {
+          "type": "string",
+          "description": "What is counted apart, such as `${client}`."
+        },
+        "seconds": {
+          "type": "integer",
+          "description": "The time that is looked at.",
+          "minimum": 0
+        },
+        "entries": {
+          "type": "integer",
+          "default": 100000,
+          "minimum": 0,
+          "description": "The most clients that are remembered."
+        }
+      },
+      "required": [
+        "name",
+        "by",
+        "seconds"
+      ],
+      "description": "Counts events for each client."
+    },
+    "Limiter": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Its name, for the rule `limit`."
+        },
+        "by": {
+          "type": "string",
+          "description": "Who is counted apart, such as `${client}` or `${user}`."
+        },
+        "requests": {
+          "type": "integer",
+          "description": "So many requests in `seconds`.",
+          "minimum": 0
+        },
+        "seconds": {
+          "type": "integer",
+          "default": 1,
+          "minimum": 0,
+          "description": "The time for `requests`."
+        },
+        "burst": {
+          "type": "integer",
+          "default": 0,
+          "minimum": 0,
+          "description": "So many more at once after a break."
+        },
+        "concurrent": {
+          "type": "integer",
+          "description": "The most requests at the same time.",
+          "minimum": 0
+        },
+        "bytes_per_second": {
+          "type": "integer",
+          "description": "How fast answers go out.",
+          "minimum": 0
+        },
+        "status": {
+          "type": "integer",
+          "default": 429,
+          "minimum": 0,
+          "maximum": 65535,
+          "description": "What the others get."
+        },
+        "dry_run": {
+          "type": "boolean",
+          "description": "Only writes down whom it would refuse.",
+          "default": false
+        },
+        "entries": {
+          "type": "integer",
+          "default": 100000,
+          "minimum": 0,
+          "description": "The most clients that are remembered."
+        }
+      },
+      "required": [
+        "name",
+        "by"
+      ],
+      "description": "How much each client may ask for."
+    },
+    "Plugin": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Its name, for rules."
+        },
+        "file": {
+          "type": "string",
+          "description": "The WebAssembly file."
+        },
+        "service": {
+          "description": "Instead of `file`: a service of yours, which gets requests as JSON.",
+          "allOf": [
+            {
+              "$ref": "#/definitions/Service"
+            }
+          ]
+        },
+        "settings": {
+          "type": "object",
+          "additionalProperties": true,
+          "description": "Whatever the plugin wants to know.",
+          "default": {}
+        },
+        "facts": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "What it is told besides the request, such as `{ client = \"${client}\" }`.",
+          "default": {}
+        },
+        "files": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Files that it can read, by the name that it knows them by.",
+          "default": {}
+        },
+        "pools": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Pools that it can ask.",
+          "default": []
+        },
+        "on_failure": {
+          "type": "string",
+          "description": "What happens to the request when it fails.",
+          "enum": [
+            "pass",
+            "refuse"
+          ]
+        },
+        "wait_ms": {
+          "type": "integer",
+          "description": "The longest that one step can take, with all that it waits for.",
+          "minimum": 0
+        },
+        "cpu_ms": {
+          "type": "integer",
+          "description": "The longest that one step can compute.",
+          "minimum": 0
+        },
+        "memory_mb": {
+          "type": "integer",
+          "description": "The memory of each copy.",
+          "minimum": 0
+        },
+        "instances": {
+          "type": "integer",
+          "description": "The most copies at the same time.",
+          "minimum": 0
+        },
+        "requests_per_instance": {
+          "type": "integer",
+          "description": "A new copy takes over after so many requests.",
+          "minimum": 0
+        },
+        "table_entries": {
+          "type": "integer",
+          "description": "The most entries in the table that its copies share.",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "description": "Code of your own."
+    },
+    "Service": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "pool": {
+          "type": "string",
+          "description": "The pool with the service."
+        },
+        "path": {
+          "type": "string",
+          "description": "The path to ask for."
+        },
+        "steps": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "When it is asked: `request`, `answer` or both."
+        },
+        "body_bytes": {
+          "type": "integer",
+          "default": 0,
+          "minimum": 0,
+          "description": "How much of the body it gets."
+        }
+      },
+      "required": [
+        "pool",
+        "path",
+        "steps"
+      ],
+      "description": "A service that works like a plugin."
+    },
+    "Cache": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Its name, for rules."
+        },
+        "memory_mb": {
+          "type": "integer",
+          "default": 256,
+          "minimum": 0,
+          "description": "How much memory it takes."
+        },
+        "largest_mb": {
+          "type": "integer",
+          "description": "Longer answers aren't kept. Without it: 16, or less if `memory_mb` is.",
+          "minimum": 0
+        },
+        "disk": {
+          "description": "Also keeps answers on disk.",
+          "allOf": [
+            {
+              "$ref": "#/definitions/Disk"
+            }
+          ]
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "description": "Room for answers that are kept."
+    },
+    "Disk": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "folder": {
+          "type": "string",
+          "description": "The folder, for this cache alone."
+        },
+        "mb": {
+          "type": "integer",
+          "description": "How much room it takes.",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "folder",
+        "mb"
+      ],
+      "description": "The part of a cache on disk. It is still there after a restart."
+    },
+    "Tokens": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Its name, for rules."
+        },
+        "issuer": {
+          "type": "string",
+          "description": "Who makes them, letter by letter as in the token."
+        },
+        "audience": {
+          "description": "Whom they are for. Without it, tokens for other services count too.",
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ]
+        },
+        "keys_file": {
+          "type": "string",
+          "description": "A file with the public keys, as JWKS."
+        },
+        "keys_url": {
+          "type": "string",
+          "description": "The address of the public keys. Without any of the three, the issuer says where they are."
+        },
+        "secret_file": {
+          "type": "string",
+          "description": "A file with a shared secret, for HS256."
+        },
+        "algorithms": {
+          "description": "Only signatures of these kinds, such as `ES256` or `ML-DSA-65`.",
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ]
+        },
+        "type": {
+          "type": "string",
+          "description": "Only tokens with this `typ`, such as `at+jwt`."
+        },
+        "from": {
+          "type": "string",
+          "description": "Where the token is, such as `${cookie.token}`. Without it, `Authorization: Bearer`."
+        },
+        "user": {
+          "type": "string",
+          "description": "Which value of the token is `user`.",
+          "default": "sub"
+        },
+        "leeway_seconds": {
+          "type": "integer",
+          "default": 30,
+          "minimum": 0,
+          "description": "How far clocks may be apart."
+        },
+        "authorities": {
+          "type": "string",
+          "description": "The file with the authorities that sign the certificate of the issuer, in PEM."
+        }
+      },
+      "required": [
+        "name",
+        "issuer"
+      ],
+      "description": "Whose tokens count."
+    },
+    "SignIn": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Its name, for rules."
+        },
+        "issuer": {
+          "type": "string",
+          "description": "The address of the provider, letter by letter as it writes it."
+        },
+        "client_id": {
+          "type": "string",
+          "description": "The name that the gateway has there."
+        },
+        "client_secret_file": {
+          "type": "string",
+          "description": "A file with its secret."
+        },
+        "scopes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "What to ask the provider for.",
+          "default": [
+            "openid",
+            "profile",
+            "email"
+          ]
+        },
+        "ask": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "More words for the page of the provider, such as `{ prompt = \"login\" }`.",
+          "default": {}
+        },
+        "path": {
+          "type": "string",
+          "description": "The path that the gateway keeps for itself. The provider sends people back to `<path>/done`.",
+          "default": "/.sign-in"
+        },
+        "cookie": {
+          "type": "string",
+          "description": "The name of the cookie.",
+          "default": "sign-in"
+        },
+        "user": {
+          "type": "string",
+          "description": "Which value of the provider is `user`.",
+          "default": "sub"
+        },
+        "user_info": {
+          "type": "boolean",
+          "description": "Asks the provider for more values.",
+          "default": false
+        },
+        "idle_minutes": {
+          "type": "integer",
+          "default": 480,
+          "minimum": 0,
+          "description": "A session ends when nobody used it for so long."
+        },
+        "longest_hours": {
+          "type": "integer",
+          "default": 24,
+          "minimum": 0,
+          "description": "Any session ends after so long."
+        },
+        "sessions": {
+          "type": "integer",
+          "default": 100000,
+          "minimum": 0,
+          "description": "The most sessions."
+        },
+        "pass_token": {
+          "type": "boolean",
+          "description": "The server gets the token of the user.",
+          "default": false
+        },
+        "authorities": {
+          "type": "string",
+          "description": "The file with the authorities that sign the certificate of the provider, in PEM."
+        }
+      },
+      "required": [
+        "name",
+        "issuer",
+        "client_id"
+      ],
+      "description": "An identity provider where people sign in, with OpenID Connect."
+    },
+    "ApiKeys": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Its name, for rules."
+        },
+        "file": {
+          "type": "string",
+          "description": "The file with the lines that `limentin key` writes."
+        },
+        "from": {
+          "type": "string",
+          "description": "Where the key is, such as `${query.key}`. Without it, the header `X-API-Key`."
+        },
+        "plans": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/definitions/Plan"
+          },
+          "description": "How much a key may ask for, by the name of its plan."
+        },
+        "usage_file": {
+          "type": "string",
+          "description": "A file that remembers what was used after a restart."
+        }
+      },
+      "required": [
+        "name",
+        "file"
+      ],
+      "description": "Keys for programs."
+    },
+    "Plan": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "requests": {
+          "type": "integer",
+          "description": "So many requests.",
+          "minimum": 0
+        },
+        "per": {
+          "type": "string",
+          "description": "In what time.",
+          "enum": [
+            "minute",
+            "hour",
+            "day",
+            "month"
+          ]
+        }
+      },
+      "required": [
+        "requests",
+        "per"
+      ],
+      "description": "How much a key may ask for."
+    },
+    "Credentials": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Its name, for rules."
+        },
+        "header": {
+          "type": "string",
+          "description": "The header that it goes into.",
+          "default": "authorization"
+        },
+        "value_file": {
+          "type": "string",
+          "description": "A file with a fixed value."
+        },
+        "before": {
+          "type": "string",
+          "description": "What stands before the value, such as `Bearer `.",
+          "default": ""
+        },
+        "user": {
+          "type": "string",
+          "description": "Instead: a name, with `password_file`."
+        },
+        "password_file": {
+          "type": "string",
+          "description": "A file with the password."
+        },
+        "token_url": {
+          "type": "string",
+          "description": "Instead: where the gateway gets a token, and a new one in time."
+        },
+        "client_id": {
+          "type": "string",
+          "description": "The name that the gateway has there."
+        },
+        "client_secret_file": {
+          "type": "string",
+          "description": "A file with its secret."
+        },
+        "scopes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "What to ask for.",
+          "default": []
+        },
+        "ask": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "More words for that request.",
+          "default": {}
+        },
+        "authorities": {
+          "type": "string",
+          "description": "The file with the authorities that sign the certificate there, in PEM."
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "description": "A secret that a server gets. It comes from a file, or from an identity provider that gives a\ntoken for it."
+    },
+    "Filter": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Its name, for rules."
+        },
+        "mode": {
+          "type": "string",
+          "description": "Whether it only writes down what it finds, or refuses it.",
+          "default": "watch",
+          "enum": [
+            "watch",
+            "block"
+          ]
+        },
+        "attacks": {
+          "type": "boolean",
+          "description": "The OWASP rules. Without them, only `own_rules` and `api` count.",
+          "default": true
+        },
+        "rules_folder": {
+          "type": "string",
+          "description": "Instead of the rules that come with the gateway."
+        },
+        "own_rules": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Files with more rules, in the language of ModSecurity.",
+          "default": []
+        },
+        "level": {
+          "type": "integer",
+          "default": 1,
+          "minimum": 0,
+          "description": "From 1 to 4. A higher one finds more, and is wrong more often."
+        },
+        "watch_level": {
+          "type": "integer",
+          "description": "Rules up to this level only write down what they find.",
+          "minimum": 0
+        },
+        "score": {
+          "type": "integer",
+          "default": 5,
+          "minimum": 0,
+          "description": "Refuses from here on. One sure sign of an attack counts 5."
+        },
+        "methods": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "The methods that are fine.",
+          "default": [
+            "GET",
+            "HEAD",
+            "POST",
+            "PUT",
+            "PATCH",
+            "DELETE",
+            "OPTIONS"
+          ]
+        },
+        "types": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Content types that are fine besides the usual ones.",
+          "default": []
+        },
+        "settings": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "description": "Other settings of the rules, such as `max_num_args`.",
+          "default": {}
+        },
+        "body_kb": {
+          "type": "integer",
+          "default": 1024,
+          "minimum": 0,
+          "description": "How much of a body it reads."
+        },
+        "longer": {
+          "type": "string",
+          "description": "What happens to a longer one.",
+          "default": "refuse",
+          "enum": [
+            "refuse",
+            "pass"
+          ]
+        },
+        "wait_ms": {
+          "type": "integer",
+          "default": 5000,
+          "minimum": 0,
+          "description": "The longest that a request waits for the filter."
+        },
+        "answers": {
+          "description": "Also reads answers, for errors and data that leak out.",
+          "allOf": [
+            {
+              "$ref": "#/definitions/Answers"
+            }
+          ]
+        },
+        "api": {
+          "description": "Checks requests against the description of an API.",
+          "allOf": [
+            {
+              "$ref": "#/definitions/Api"
+            }
+          ]
+        },
+        "except": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/Exception"
+          },
+          "description": "What isn't an attack. `limentin found` writes these lines."
+        },
+        "mask": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "More names of values that the log never shows.",
+          "default": []
+        },
+        "log": {
+          "type": "string",
+          "description": "The file that gets a line for each request with a finding, or `console`."
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "description": "Looks for attacks in requests, with the OWASP Core Rule Set."
+    },
+    "Answers": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "score": {
+          "type": "integer",
+          "default": 4,
+          "minimum": 0,
+          "description": "Refuses from here on."
+        },
+        "body_kb": {
+          "type": "integer",
+          "default": 512,
+          "minimum": 0,
+          "description": "How much of an answer it reads."
+        }
+      },
+      "description": "Reads answers, for errors and data that leak out."
+    },
+    "Api": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "file": {
+          "type": "string",
+          "description": "The description, in OpenAPI 3."
+        },
+        "below": {
+          "type": "string",
+          "description": "The path that the API is below.",
+          "default": ""
+        },
+        "other_paths": {
+          "type": "string",
+          "description": "What happens to paths that aren't in it.",
+          "default": "refuse",
+          "enum": [
+            "refuse",
+            "pass"
+          ]
+        }
+      },
+      "required": [
+        "file"
+      ],
+      "description": "Checks requests against the description of an API."
+    },
+    "Exception": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "rule": {
+          "description": "The number of a rule, or a tag that stands for several. Without it, all rules.",
+          "allOf": [
+            {
+              "$ref": "#/definitions/RuleName"
+            }
+          ]
+        },
+        "path": {
+          "type": "string",
+          "description": "Only on this path. `*` stands for one part."
+        },
+        "field": {
+          "type": "string",
+          "description": "Only in this place, such as `value.password`."
+        }
+      },
+      "description": "Something that isn't an attack."
+    },
+    "RuleName": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        {
+          "type": "string"
+        }
+      ]
+    },
+    "Bots": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Its name, for rules."
+        },
+        "known": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/KnownBot"
+          },
+          "description": "Programs that are welcome, such as search engines."
+        },
+        "challenge": {
+          "type": "boolean",
+          "description": "Everybody else gets a page once whose script solves a riddle.",
+          "default": true
+        },
+        "work_bits": {
+          "type": "integer",
+          "default": 16,
+          "minimum": 0,
+          "description": "How hard the riddle is. Each one more doubles the work."
+        },
+        "hours": {
+          "type": "integer",
+          "default": 24,
+          "minimum": 0,
+          "description": "How long the answer counts."
+        },
+        "cookie": {
+          "type": "string",
+          "description": "The name of the cookie with the answer.",
+          "default": "visit"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "description": "Keeps out programs that nobody invited."
+    },
+    "KnownBot": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Its name, for logs."
+        },
+        "agent": {
+          "type": "string",
+          "description": "What its `User-Agent` has in it."
+        },
+        "networks": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "The networks that it comes from. Whoever has the name but not the address is refused.",
+          "default": []
+        },
+        "files": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Files with these networks, as search engines publish them.",
+          "default": []
+        }
+      },
+      "required": [
+        "name",
+        "agent"
+      ],
+      "description": "A program that is welcome."
+    },
+    "AccessLog": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "file": {
+          "type": "string",
+          "description": "The file. After it was moved away, `kill -HUP` starts a new one."
+        },
+        "syslog": {
+          "type": "string",
+          "description": "Instead of a file: the address of a syslog server."
+        },
+        "line": {
+          "type": "string",
+          "description": "How a line looks, such as `${time.stamp} ${client} ${status}`."
+        },
+        "fields": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Instead of `line`: writes JSON, with a text for each field."
+        },
+        "when": {
+          "type": "string",
+          "description": "Only requests for which this condition holds."
+        },
+        "percent": {
+          "type": "number",
+          "default": 100.0,
+          "description": "Only this share of the requests."
+        },
+        "virtual_servers": {
+          "description": "Only these virtual servers, streams, forward proxies and the like. Without it, all.",
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ]
+        },
+        "mask": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Names of headers, cookies and values whose content is never written.",
+          "default": [
+            "access_token",
+            "api_key",
+            "apikey",
+            "authorization",
+            "client_secret",
+            "code",
+            "cookie",
+            "id_token",
+            "key",
+            "limentin-call",
+            "passwd",
+            "password",
+            "proxy-authorization",
+            "refresh_token",
+            "secret",
+            "session",
+            "set-cookie",
+            "sig",
+            "signature",
+            "token",
+            "x-amz-security-token",
+            "x-amz-signature",
+            "x-api-key"
+          ]
+        },
+        "sessions": {
+          "description": "One line for each visit instead of one for each request.",
+          "allOf": [
+            {
+              "$ref": "#/definitions/Sessions"
+            }
+          ]
+        }
+      },
+      "description": "One log, with a line for each request. Its texts can have anything in them that rules know."
+    },
+    "Sessions": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "by": {
+          "type": "string",
+          "description": "What tells visitors apart, such as `${visitor}`."
+        },
+        "idle_seconds": {
+          "type": "integer",
+          "default": 1800,
+          "minimum": 0,
+          "description": "A visit is over when nothing came for so long."
+        },
+        "entries": {
+          "type": "integer",
+          "default": 100000,
+          "minimum": 0,
+          "description": "The most visits that are remembered at once."
+        }
+      },
+      "required": [
+        "by"
+      ],
+      "description": "What counts as one visit."
+    },
+    "Metrics": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "listen": {
+          "type": "string",
+          "description": "The address where Prometheus reads `/metrics`."
+        }
+      },
+      "required": [
+        "listen"
+      ],
+      "description": "Numbers for Prometheus."
+    },
+    "Traces": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "pool": {
+          "type": "string",
+          "description": "The pool with the collector."
+        },
+        "path": {
+          "type": "string",
+          "description": "The path that the collector listens on.",
+          "default": "/v1/traces"
+        },
+        "percent": {
+          "type": "number",
+          "default": 100.0,
+          "description": "The share of the requests that get a trace, unless the client brings its own."
+        },
+        "service": {
+          "type": "string",
+          "description": "The name of the gateway in the traces.",
+          "default": "limentin"
+        }
+      },
+      "required": [
+        "pool"
+      ],
+      "description": "Traces for OpenTelemetry, over HTTP."
+    }
+  }
+}
