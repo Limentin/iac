@@ -13,7 +13,7 @@ Calls between browsers and media servers.
 - `listen` (required, text): The UDP address where media comes in.
 - `public` (optional, text or list of text): Where clients find that address, when it is another one.
 - `calls` (optional, whole number): The most calls at the same time. Without it: `10000`.
-- `calls_per_client` (optional, whole number): The most calls from one address. Without it: `100`.
+- `calls_per_client` (optional, whole number): The most calls from one address, or from one `/64` with IPv6. Without it: `100`.
 - `paths_per_call` (optional, whole number): The most addresses that a client may use for one call. Without it: `8`.
 - `silence_seconds` (optional, whole number): A call is over when nothing came from its client for so long. Without it: `60`.
 - `relay` (optional, table): For networks without UDP: carries the packets over TLS.

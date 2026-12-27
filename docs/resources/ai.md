@@ -26,7 +26,7 @@ Which AI models clients can ask for, who answers for them, and the budgets.
     - `price` (optional, table): What it costs, for budgets.
 - `budgets` (optional, list of table): How much each user may use.
   - `name` (required, text): Its name, for logs.
-  - `by` (required, text): Who is counted apart, such as `${user}`.
+  - `by` (required, text): Who is counted apart, such as `${user}`. For `${client}` with IPv6, all addresses of a `/64` are one client.
   - `when` (optional, text): Only counts requests for which this holds.
   - `tokens` (optional, whole number): So many tokens.
   - `cost` (optional, number): So much money.

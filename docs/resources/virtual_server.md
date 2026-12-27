@@ -217,6 +217,10 @@ resource "limentin_virtual_server" "shop" {
             "br",
             "gzip"
           ]`.
+  - `levels` (optional, table): How hard it tries, for each coding.
+    - `zstd` (optional, whole number): From 1 to 19. Without it: `3`.
+    - `br` (optional, whole number): For Brotli, from 0 to 11. Without it: `5`.
+    - `gzip` (optional, whole number): From 1 to 9. Without it: `5`.
   - `min_bytes` (optional, whole number): Shorter answers go as they are. Without it: `1024`.
   - `types` (optional, list of text): The content types that are worth it. Without it: `[
             "application/javascript",

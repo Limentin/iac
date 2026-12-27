@@ -1438,6 +1438,14 @@
             "gzip"
           ]
         },
+        "levels": {
+          "description": "How hard it tries, for each coding.",
+          "allOf": [
+            {
+              "$ref": "#/definitions/CompressionLevels"
+            }
+          ]
+        },
         "min_bytes": {
           "type": "integer",
           "default": 1024,
@@ -1476,6 +1484,34 @@
         }
       },
       "description": "Packs answers, so that they are shorter on the way."
+    },
+    "CompressionLevels": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "zstd": {
+          "type": "integer",
+          "default": 3,
+          "minimum": 0,
+          "maximum": 255,
+          "description": "From 1 to 19."
+        },
+        "br": {
+          "type": "integer",
+          "default": 5,
+          "minimum": 0,
+          "maximum": 255,
+          "description": "For Brotli, from 0 to 11."
+        },
+        "gzip": {
+          "type": "integer",
+          "default": 5,
+          "minimum": 0,
+          "maximum": 255,
+          "description": "From 1 to 9."
+        }
+      },
+      "description": "Higher levels make answers shorter and take more computing time. The hardest ones are for files that\nare packed in advance: with them, clients wait longer than a shorter answer saves."
     },
     "Unavailable": {
       "type": "object",
@@ -1739,7 +1775,7 @@
           "type": "integer",
           "default": 1000,
           "minimum": 0,
-          "description": "The most connections of one address."
+          "description": "The most connections of one address, or of one `/64` with IPv6."
         },
         "idle_seconds": {
           "type": "integer",
@@ -2640,7 +2676,7 @@
         },
         "by": {
           "type": "string",
-          "description": "Who is counted apart, such as `${user}`."
+          "description": "Who is counted apart, such as `${user}`. For `${client}` with IPv6, all addresses of a `/64`\nare one client."
         },
         "when": {
           "type": "string",
@@ -2768,7 +2804,7 @@
         },
         "hash": {
           "type": "string",
-          "description": "With `balance = \"hash\"`: what leads to a server. `client`, `path`, `header:<name>` or\n`cookie:<name>`."
+          "description": "With `balance = \"hash\"`: what leads to a server. `client`, `path`, `header:<name>`,\n`cookie:<name>`, or a text with values such as `${host}${path}`."
         },
         "sticky": {
           "description": "Keeps each client on its server.",
@@ -2871,6 +2907,19 @@
           "default": 10,
           "minimum": 0,
           "description": "How often the names of servers are looked up again."
+        },
+        "connect_timeout_seconds": {
+          "type": "integer",
+          "description": "How long connecting to a server may take. Without it, it is the one of `limits`.",
+          "minimum": 0
+        },
+        "keep": {
+          "description": "Connections to the servers that stay open for the next requests.",
+          "allOf": [
+            {
+              "$ref": "#/definitions/Keep"
+            }
+          ]
         },
         "source": {
           "description": "The addresses of this computer that servers see, or `client` for the one of the client.",
@@ -3211,6 +3260,25 @@
       ],
       "description": "`true`, `false` or `\"only\"`."
     },
+    "Keep": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "connections": {
+          "type": "integer",
+          "default": 256,
+          "minimum": 0,
+          "description": "The most of them to each server, for each thread of the gateway. With 0, each request gets a\nnew connection."
+        },
+        "idle_seconds": {
+          "type": "integer",
+          "default": 30,
+          "minimum": 0,
+          "description": "How long they stay open. It has to be shorter than the time after which the servers close them."
+        }
+      },
+      "description": "Connections of HTTP/1 that nobody uses at the moment. HTTP/2 and HTTP/3 need only a few, which\nstay open."
+    },
     "Agent": {
       "type": "object",
       "additionalProperties": false,
@@ -3290,6 +3358,11 @@
           "type": "string",
           "description": "How the names of scripts end.",
           "default": ".php"
+        },
+        "any_path": {
+          "type": "boolean",
+          "description": "Also sends paths that don't lead to a script, such as `/about` or `/photo.jpg/a.php`. Without\nit, they get status 404, because PHP may run `photo.jpg` for the second one, which somebody\nmay have uploaded.",
+          "default": false
         },
         "params": {
           "type": "object",
@@ -3560,6 +3633,11 @@
       "type": "object",
       "additionalProperties": false,
       "properties": {
+        "threads": {
+          "type": "integer",
+          "description": "How many threads work on connections. Without it, one for each processor.",
+          "minimum": 0
+        },
         "connections": {
           "type": "integer",
           "default": 10000,
@@ -3651,7 +3729,7 @@
           "type": "integer",
           "default": 100,
           "minimum": 0,
-          "description": "The most calls from one address."
+          "description": "The most calls from one address, or from one `/64` with IPv6."
         },
         "paths_per_call": {
           "type": "integer",
@@ -3746,7 +3824,7 @@
           "type": "integer",
           "default": 256,
           "minimum": 0,
-          "description": "The most connections of one address before that address has to show that it is real."
+          "description": "The most connections of one address, or of one `/64` with IPv6, before that address has to\nshow that it is real."
         },
         "server_id": {
           "type": "string",
@@ -4085,7 +4163,7 @@
         },
         "by": {
           "type": "string",
-          "description": "What is counted apart, such as `${client}`."
+          "description": "What is counted apart, such as `${client}`. With IPv6, all addresses of a `/64` are one client."
         },
         "seconds": {
           "type": "integer",
@@ -4116,7 +4194,7 @@
         },
         "by": {
           "type": "string",
-          "description": "Who is counted apart, such as `${client}` or `${user}`."
+          "description": "Who is counted apart, such as `${client}` or `${user}`. With IPv6, all addresses of a `/64`\nare one client."
         },
         "requests": {
           "type": "integer",

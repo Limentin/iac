@@ -20,7 +20,7 @@ resource "limentin_limiter" "each_client" {
 ## Options
 
 - `name` (required, text): Its name, for the rule `limit`.
-- `by` (required, text): Who is counted apart, such as `${client}` or `${user}`.
+- `by` (required, text): Who is counted apart, such as `${client}` or `${user}`. With IPv6, all addresses of a `/64` are one client.
 - `requests` (optional, whole number): So many requests in `seconds`.
 - `seconds` (optional, whole number): The time for `requests`. Without it: `1`.
 - `burst` (optional, whole number): So many more at once after a break. Without it: `0`.

@@ -149,7 +149,7 @@ The way out: programs and people inside reach the internet through these.
   - `password_file` (optional, text): A file with the password.
 - `connections` (optional, whole number): The most connections at the same time.
 - `connections_per_second` (optional, whole number): The most new connections in a second.
-- `connections_per_client` (optional, whole number): The most connections of one address. Without it: `1000`.
+- `connections_per_client` (optional, whole number): The most connections of one address, or of one `/64` with IPv6. Without it: `1000`.
 - `idle_seconds` (optional, whole number): A tunnel ends when nothing moved for so long. Without it: `600`.
 - `udp_idle_seconds` (optional, whole number): The same for UDP. Without it: `120`.
 

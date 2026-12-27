@@ -33,7 +33,7 @@ resource "limentin_pool" "web" {
   - `connections` (optional, whole number): The most requests at the same time.
   - `state` (optional, text): With `drain`, only clients that belong to it still come. With `offline`, nobody does. One of `enabled`, `drain`, `offline`. Without it: `enabled`.
 - `balance` (optional, text): Who gets the next request. One of `round-robin`, `least-connections`, `least-time`, `random`, `hash`. Without it: `round-robin`.
-- `hash` (optional, text): With `balance = "hash"`: what leads to a server. `client`, `path`, `header:<name>` or `cookie:<name>`.
+- `hash` (optional, text): With `balance = "hash"`: what leads to a server. `client`, `path`, `header:<name>`, `cookie:<name>`, or a text with values such as `${host}${path}`.
 - `sticky` (optional, table): Keeps each client on its server.
   - `by` (required, text): What tells clients apart: `own-cookie`, `client`, `path`, `header:<name>` or `cookie:<name>`.
   - `cookie` (optional, text): The name of the cookie of the gateway, with `own-cookie`.
@@ -93,6 +93,10 @@ resource "limentin_pool" "web" {
   - `alpn` (optional, list of text): The protocols to offer in the handshake, for a pool of streams.
   - `start_tls` (optional, text): How servers want to be asked for TLS, when they don't begin with it. One of `postgres`.
 - `resolve_seconds` (optional, whole number): How often the names of servers are looked up again. Without it: `10`.
+- `connect_timeout_seconds` (optional, whole number): How long connecting to a server may take. Without it, it is the one of `limits`.
+- `keep` (optional, table): Connections to the servers that stay open for the next requests.
+  - `connections` (optional, whole number): The most of them to each server, for each thread of the gateway. With 0, each request gets a new connection. Without it: `256`.
+  - `idle_seconds` (optional, whole number): How long they stay open. It has to be shorter than the time after which the servers close them. Without it: `30`.
 - `source` (optional, text or list of text): The addresses of this computer that servers see, or `client` for the one of the client.
 - `agent` (optional, table): A program on each server that says how much work it can take.
   - `port` (required, whole number): Its port.
@@ -108,6 +112,7 @@ resource "limentin_pool" "web" {
   - `script` (optional, text): This script for every request.
   - `index` (optional, text): The script for the address of a folder. Without it: `index.php`.
   - `ending` (optional, text): How the names of scripts end. Without it: `.php`.
+  - `any_path` (optional, true or false): Also sends paths that don't lead to a script, such as `/about` or `/photo.jpg/a.php`. Without it, they get status 404, because PHP may run `photo.jpg` for the second one, which somebody may have uploaded. Without it: `false`.
   - `params` (optional, names with text): More values for the script. An empty text takes one away.
   - `keep` (optional, whole number): How many connections to each server stay open. Without it: `0`.
   - `unknown_length_bytes` (optional, whole number): The longest body of a request that doesn't say its length. Without it: `1048576`.

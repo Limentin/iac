@@ -17,6 +17,7 @@ resource "limentin_limits" "all" {
 
 ## Options
 
+- `threads` (optional, whole number): How many threads work on connections. Without it, one for each processor.
 - `connections` (optional, whole number): The most open connections of clients on each address. Without it: `10000`.
 - `udp_sessions` (optional, whole number): The most sessions of UDP streams, all together. Without it: `10000`.
 - `header_timeout_seconds` (optional, whole number): How long a client may take for the header of a request. Without it: `30`.
