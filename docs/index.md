@@ -108,5 +108,6 @@ resource "limentin_listener" "https" {
 - [limentin_bot](resources/bot.md): Keeps out programs that nobody invited. The rule `bots` turns it on.
 - [limentin_plugin_signers](resources/plugin_signers.md): Files with public keys. With them, every plugin needs a signature.
 - [limentin_access_logs](resources/access_logs.md): Logs about requests, connections and calls.
+- [limentin_error_logs](resources/error_logs.md): What the gateway says about its own work, and why requests failed. Without any, only the former goes to the error output.
 - [limentin_metrics](resources/metrics.md): Numbers for Prometheus.
 - [limentin_traces](resources/traces.md): Traces for OpenTelemetry.

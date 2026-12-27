@@ -258,6 +258,13 @@
       },
       "description": "Logs about requests, connections and calls."
     },
+    "error_logs": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/ErrorLog"
+      },
+      "description": "What the gateway says about its own work, and why requests failed. Without any, only the\nformer goes to the error output."
+    },
     "metrics": {
       "description": "Numbers for Prometheus.",
       "allOf": [
@@ -4959,11 +4966,36 @@
       "properties": {
         "file": {
           "type": "string",
-          "description": "The file. Once it was moved away, the gateway begins a new one."
+          "description": "The file. Once it was moved away, the gateway begins a new one. With values in its name, such as\n`/var/log/limentin/${virtual_server}.log`, each request goes to the file that fits."
         },
         "syslog": {
           "type": "string",
-          "description": "Instead of a file: the address of a syslog server."
+          "description": "Instead of a file: the address of a syslog server, or a socket such as `/dev/log`."
+        },
+        "syslog_facility": {
+          "type": "string",
+          "description": "The facility for syslog, such as `daemon` or `local7`.",
+          "default": "local0"
+        },
+        "syslog_tag": {
+          "type": "string",
+          "description": "The name of the program for syslog.",
+          "default": "limentin"
+        },
+        "syslog_severity": {
+          "type": "string",
+          "description": "The severity for syslog.",
+          "default": "info",
+          "enum": [
+            "debug",
+            "info",
+            "notice",
+            "warn",
+            "error",
+            "crit",
+            "alert",
+            "emerg"
+          ]
         },
         "line": {
           "type": "string",
@@ -5038,6 +5070,30 @@
               "$ref": "#/definitions/Sessions"
             }
           ]
+        },
+        "write": {
+          "type": "string",
+          "description": "How it is written. With `async`, a thread of its own does it and no request waits. With `sync`,\neach request writes its lines by itself before it goes on, so none is lost, but a slow disk\nmakes the gateway slow.",
+          "default": "async",
+          "enum": [
+            "async",
+            "sync"
+          ]
+        },
+        "queue": {
+          "type": "integer",
+          "description": "Only with `async`: the most lines that may wait. When there are more, they are lost and counted.\nWithout it, `10000`.",
+          "minimum": 0
+        },
+        "flush_ms": {
+          "type": "integer",
+          "description": "Only with `async`: the longest that a line waits before it is written, in milliseconds. Without\nit, `200`, or `5000` with `gzip`.",
+          "minimum": 0
+        },
+        "gzip": {
+          "type": "integer",
+          "description": "Only for files with `async`: packs the lines while they are written, from `1` (fast) to `9`\n(small). `zcat` reads the file at any time.",
+          "minimum": 0
         }
       },
       "description": "One log, with a line for each request. Its texts can have anything in them that rules know."
@@ -5067,6 +5123,93 @@
         "by"
       ],
       "description": "What counts as one visit."
+    },
+    "ErrorLog": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "file": {
+          "type": "string",
+          "description": "The file. Once it was moved away, the gateway begins a new one. Without a file and `syslog`, it\nis the error output."
+        },
+        "syslog": {
+          "type": "string",
+          "description": "Instead of a file: the address of a syslog server, or a socket such as `/dev/log`."
+        },
+        "syslog_facility": {
+          "type": "string",
+          "description": "The facility for syslog, such as `daemon` or `local7`.",
+          "default": "local0"
+        },
+        "syslog_tag": {
+          "type": "string",
+          "description": "The name of the program for syslog.",
+          "default": "limentin"
+        },
+        "level": {
+          "type": "string",
+          "description": "Only messages that matter at least this much. `error` has what failed, `warn` also what was\nrefused by a limit or a rule, `notice` also what the gateway does, `info` also mistakes of\nclients, and `debug` a line for every request.",
+          "default": "notice",
+          "enum": [
+            "debug",
+            "info",
+            "notice",
+            "warn",
+            "error",
+            "crit",
+            "alert",
+            "emerg"
+          ]
+        },
+        "json": {
+          "type": "boolean",
+          "description": "With `true`, each message is an object of JSON.",
+          "default": false
+        },
+        "virtual_servers": {
+          "description": "Only requests for these virtual servers, streams, forward proxies and the like. Without it, all\nof them, and what the gateway says about itself.",
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ]
+        },
+        "when": {
+          "type": "string",
+          "description": "Only requests for which this condition holds, such as `client in ['10.0.0.0/8']`. It doesn't\ncount for what the gateway says about itself."
+        },
+        "write": {
+          "type": "string",
+          "description": "How it is written. With `async`, a thread of its own does it and no request waits. With `sync`,\neach request writes its lines by itself before it goes on, so none is lost, but a slow disk\nmakes the gateway slow.",
+          "default": "async",
+          "enum": [
+            "async",
+            "sync"
+          ]
+        },
+        "queue": {
+          "type": "integer",
+          "description": "Only with `async`: the most lines that may wait. When there are more, they are lost and counted.\nWithout it, `10000`.",
+          "minimum": 0
+        },
+        "flush_ms": {
+          "type": "integer",
+          "description": "Only with `async`: the longest that a line waits before it is written, in milliseconds. Without\nit, `200`, or `5000` with `gzip`.",
+          "minimum": 0
+        },
+        "gzip": {
+          "type": "integer",
+          "description": "Only for files with `async`: packs the lines while they are written, from `1` (fast) to `9`\n(small). `zcat` reads the file at any time.",
+          "minimum": 0
+        }
+      },
+      "description": "One log for errors and other messages."
     },
     "Metrics": {
       "type": "object",
