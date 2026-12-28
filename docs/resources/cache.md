@@ -15,6 +15,7 @@ Room for answers that are kept. The rule `cache` uses it.
 - `disk` (optional, table): Also keeps answers on disk.
   - `folder` (required, text): The folder, for this cache alone.
   - `mb` (required, whole number): How much room it takes.
+  - `answers` (optional, whole number): How many answers it keeps. Then the one goes that nobody has asked for the longest. The list of them is in memory, with about 0.7 KB for each. One with a long address or long tags counts as several. Without it: `500000`.
 
 ## Import
 

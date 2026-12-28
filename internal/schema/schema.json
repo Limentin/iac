@@ -4420,6 +4420,12 @@
           "type": "integer",
           "description": "How much room it takes.",
           "minimum": 0
+        },
+        "answers": {
+          "type": "integer",
+          "default": 500000,
+          "minimum": 0,
+          "description": "How many answers it keeps. Then the one goes that nobody has asked for the longest. The list of\nthem is in memory, with about 0.7 KB for each. One with a long address or long tags counts as\nseveral."
         }
       },
       "required": [
