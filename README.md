@@ -1,6 +1,6 @@
 # Limentin provider for Terraform
 
-Manages the config of a [Limentin](https://github.com/Limentin/workspace) gateway with Terraform, over its config API. There is one resource for each kind of entry in the config, with the same options and names as in the config file.
+Manages the config of a [Limentin](https://github.com/Limentin/engine) gateway with Terraform, over its config API. There is one resource for each kind of entry in the config, with the same options and names as in the config file.
 
 ```terraform
 resource "limentin_pool" "web" {
@@ -49,3 +49,7 @@ import {
 ```bash
 terraform plan -generate-config-out=gateway.tf
 ```
+
+## Licence
+
+[Apache 2.0](LICENSE)
